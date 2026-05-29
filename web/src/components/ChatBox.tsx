@@ -597,7 +597,6 @@ export function ChatBox() {
           <a className="sidebar-brand" href="/" onClick={() => closeSidebarIfMobile()}>
             <img src="/icon-full.png" alt="" width="26" height="26" />
             <span>Ask the Abolitionist</span>
-            <span className="beta-badge" title="Beta — expect rough edges.">Beta</span>
           </a>
           <button
             type="button"
@@ -701,7 +700,7 @@ export function ChatBox() {
             <div className="empty-hero-inner">
               <h2 className="greeting">Ask the abolitionist</h2>
               <p className="greeting-sub">
-                Straight answers on abortion, drawn from the movement’s writings
+                Direct answers on abortion, drawn from the movement’s writings
                 <em> and</em> its talks — with every source shown, so you can read it or watch it yourself.
               </p>
               {composer}

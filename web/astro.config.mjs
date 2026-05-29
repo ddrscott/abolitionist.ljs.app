@@ -25,13 +25,9 @@ export default defineConfig({
   integrations: [
     react(),
     starlight({
-      title: 'Ask the Abolitionist (Beta)',
+      title: 'Ask the Abolitionist',
       description:
-        'Beta. Straight answers on abortion from the abolitionist movement. An independent project — not a product of abolitionistsrising.com or freethestates.org, whose writings it draws from.',
-      // Self-hosted Plausible at plausible.ljs.app — needs `data-api` since
-      // the default script ships to plausible.io. Injects into every
-      // Starlight-rendered route; the custom home/draw pages wire it up
-      // in their own <head>.
+        'Saving babies with data. Direct answers and rebuttals for the abolition of abortion.',
       head: [
         {
           tag: 'meta',

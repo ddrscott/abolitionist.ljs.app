@@ -91,20 +91,6 @@ main {
   align-items: baseline;
   gap: 0.6rem;
 }
-.hero .beta-badge {
-  font-family: var(--ar-font-caps);
-  font-size: 0.65rem;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
-  color: var(--ar-blush);
-  background: var(--ar-tertiary);
-  padding: 0.15rem 0.55rem;
-  border-radius: 999px;
-  vertical-align: middle;
-  cursor: help;
-  position: relative;
-  top: -0.35em;
-}
 .hero .subhead {
   color: var(--ar-ink);
   font-size: var(--ar-text-l);
@@ -656,16 +642,6 @@ body.app {
   white-space: nowrap;
 }
 .topnav-brand img { display: block; border-radius: 4px; }
-.topnav-brand .beta-badge {
-  font-family: var(--ar-font-caps);
-  font-size: 0.6rem;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
-  color: var(--ar-blush);
-  background: var(--ar-tertiary);
-  padding: 0.12rem 0.45rem;
-  border-radius: 999px;
-}
 .topnav-links {
   margin-left: auto;
   display: flex;
@@ -924,7 +900,7 @@ body.app {
 
 /* Very narrow: keep just the mark so the nav links never overflow. */
 @media (max-width: 520px) {
-  .topnav-brand span:not(.beta-badge) { display: none; }
+  .topnav-brand span { display: none; }
 }
 
 /* The source detail panel CSS now lives in source-panel.css (imported at top),
@@ -962,23 +938,12 @@ body.app {
   color: var(--ar-primary);
   min-width: 0;
 }
-.sidebar .sidebar-brand > span:not(.beta-badge) {
+.sidebar .sidebar-brand > span {
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
 }
 .sidebar .sidebar-brand img { border-radius: 4px; flex: none; }
-.sidebar .sidebar-brand .beta-badge {
-  flex: none;
-  font-family: var(--ar-font-caps);
-  font-size: 0.55rem;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
-  color: var(--ar-blush);
-  background: var(--ar-tertiary);
-  padding: 0.1rem 0.4rem;
-  border-radius: 999px;
-}
 .sidebar .sidebar-collapse {
   flex: none;
   background: none;

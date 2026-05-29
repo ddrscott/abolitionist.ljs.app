@@ -111,7 +111,7 @@ intentionally excludes the extracted article corpus from version control
 (see `.gitignore`); regenerate it locally by running the extraction pipeline
 against your own mirrors of the two sites.
 
-Ask the Abolitionist is an independent project produced by
+Ask the Abolitionist is produced by
 [askscottpierce.com](https://askscottpierce.com) and
-[Left Join Studio](https://leftjoinstudio.com). It is not a product of,
-nor endorsed by, the two source publications.
+[Left Join Studio](https://leftjoinstudio.com), with the support of
+Abolitionists Rising to promote and use their content.

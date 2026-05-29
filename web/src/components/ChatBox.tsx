@@ -1,4 +1,12 @@
-import { useEffect, useRef, useState, type MouseEvent as ReactMouseEvent } from 'react';
+import {
+  forwardRef,
+  useEffect,
+  useImperativeHandle,
+  useRef,
+  useState,
+  type MouseEvent as ReactMouseEvent,
+  type RefObject,
+} from 'react';
 import Fuse from 'fuse.js';
 import {
   Plus,
@@ -91,17 +99,15 @@ function sessionIdFromPath(): string | null {
 
 export function ChatBox() {
   const [messages, setMessages] = useState<Message[]>([]);
-  const [input, setInput] = useState('');
   const [pending, setPending] = useState(false);
-  const inputRef = useRef<HTMLTextAreaElement | null>(null);
+  // The composer owns its own input + suggestion state so typing only
+  // re-renders the textarea subtree, not this whole shell (sidebar +
+  // transcript). We reach into it imperatively for prefill / clear / focus.
+  const composerRef = useRef<ComposerHandle>(null);
   const transcriptRef = useRef<HTMLDivElement | null>(null);
   const fuseRef = useRef<Fuse<IndexedQA> | null>(null);
-  const [suggestions, setSuggestions] = useState<IndexedQA[]>([]);
-  const [selectedIdx, setSelectedIdx] = useState(-1);
   // Clip-topic typeahead → jump straight to video snippets in the chat.
   const topicsFuseRef = useRef<Fuse<TopicCount> | null>(null);
-  const [topicSuggestions, setTopicSuggestions] = useState<TopicCount[]>([]);
-  const suggestTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
   const [feedback, setFeedback] = useState<Record<number, 'up' | 'down'>>({});
 
   // --- session + shell state ---
@@ -206,11 +212,10 @@ export function ChatBox() {
     setSession(null);
     setReadonly(false);
     setFeedback({});
-    setInput('');
-    clearSuggest();
+    composerRef.current?.clear();
     closeSidebarIfMobile();
     window.history.pushState({}, '', '/');
-    setTimeout(() => inputRef.current?.focus(), 0);
+    setTimeout(() => composerRef.current?.focus(), 0);
   }
 
   function openSession(id: string) {
@@ -250,9 +255,9 @@ export function ChatBox() {
       // Prefill from a ?q= link (e.g. "Ask the abolitionist this" on /questions/).
       const presetQ = new URLSearchParams(window.location.search).get('q');
       if (presetQ) {
-        setInput(presetQ);
+        composerRef.current?.setValue(presetQ);
         window.history.replaceState({}, '', '/');
-        setTimeout(() => inputRef.current?.focus(), 0);
+        setTimeout(() => composerRef.current?.focus(), 0);
       }
     }
     refreshSessions();
@@ -333,39 +338,12 @@ export function ChatBox() {
     return { type: 'article', key, url: hit.u, title: titleFromKey(key), text: hit.qt ?? '', score: 1 };
   }
 
-  function updateSuggestions(value: string) {
-    const v = value.trim();
-    if (suggestTimer.current) clearTimeout(suggestTimer.current);
-    setSelectedIdx(-1);
-    if (v.length < 2) {
-      setSuggestions([]);
-      setTopicSuggestions([]);
-      return;
-    }
-    // Debounce the Fuse searches (questions + topics) so they don't run on
-    // every keystroke — the textarea stays instant.
-    suggestTimer.current = setTimeout(() => {
-      setSuggestions(fuseRef.current ? fuseRef.current.search(v, { limit: MAX_SUGGESTIONS }).map((h) => h.item) : []);
-      setTopicSuggestions(topicsFuseRef.current ? topicsFuseRef.current.search(v, { limit: 4 }).map((h) => h.item) : []);
-      setSelectedIdx(-1);
-    }, 170);
-  }
-
-  function clearSuggest() {
-    if (suggestTimer.current) clearTimeout(suggestTimer.current);
-    setSuggestions([]);
-    setTopicSuggestions([]);
-    setSelectedIdx(-1);
-  }
-
   /** Pick a clip topic → pull its snippets into the conversation as a result.
    *  Reuses the assistant message's `sources` (clip cards open the shared
    *  DetailPanel), so it persists with the session like any other turn. */
   async function pickTopic(topic: string) {
     if (pending) return;
     ensureOwnThread();
-    clearSuggest();
-    setInput('');
     setMessages((prev) => [
       ...prev,
       { role: 'user', content: `Clips on “${topic}”` },
@@ -387,7 +365,7 @@ export function ChatBox() {
     } finally {
       setTimeout(() => {
         saveCurrent(messagesRef.current);
-        inputRef.current?.focus();
+        composerRef.current?.focus();
       }, 0);
     }
   }
@@ -409,11 +387,9 @@ export function ChatBox() {
       { role: 'user', content: hit.q },
       { role: 'assistant', content: hit.a, sources: [indexHitSource(hit)], fromIndex: true },
     ]);
-    setInput('');
-    clearSuggest();
     setTimeout(() => {
       saveCurrent(messagesRef.current);
-      inputRef.current?.focus();
+      composerRef.current?.focus();
     }, 0);
   }
 
@@ -486,16 +462,9 @@ export function ChatBox() {
       setPending(false);
       setTimeout(() => {
         saveCurrent(messagesRef.current);
-        inputRef.current?.focus();
+        composerRef.current?.focus();
       }, 0);
     }
-  }
-
-  function submitTyped() {
-    const q = input;
-    setInput('');
-    clearSuggest();
-    askAgent(q);
   }
 
   const isEmpty = messages.length === 0;
@@ -504,85 +473,16 @@ export function ChatBox() {
   const convoTitle = messages.find((m) => m.role === 'user')?.content?.trim() ?? '';
 
   const composer = (
-    <div className="composer">
-      {(suggestions.length > 0 || topicSuggestions.length > 0) && (
-        <ul className="suggestions" role="listbox" aria-label="Matching questions and clip topics">
-          {topicSuggestions.length > 0 && (
-            <li className="suggestion-topics" role="presentation">
-              <div className="suggestion-topics-label">Jump to clips on</div>
-              <div className="suggestion-topics-chips">
-                {topicSuggestions.map((t) => (
-                  <button
-                    key={t.t}
-                    type="button"
-                    className="suggestion-topic"
-                    onMouseDown={(e) => {
-                      e.preventDefault();
-                      pickTopic(t.t);
-                    }}
-                  >
-                    <Play size={10} fill="currentColor" aria-hidden="true" /> {t.t}
-                    {t.n ? <span className="suggestion-topic-n">{t.n}</span> : null}
-                  </button>
-                ))}
-              </div>
-            </li>
-          )}
-          {suggestions.map((s, i) => (
-            <li
-              key={`${s.u}-${i}`}
-              role="option"
-              aria-selected={i === selectedIdx}
-              className={i === selectedIdx ? 'sel' : ''}
-              onMouseDown={(e) => {
-                e.preventDefault();
-                pickSuggestion(s);
-              }}
-            >
-              <div className="suggestion-q">{s.q}</div>
-              <div className="suggestion-t">{s.t}</div>
-            </li>
-          ))}
-        </ul>
-      )}
-      <form
-        onSubmit={(e) => {
-          e.preventDefault();
-          submitTyped();
-        }}
-      >
-        <textarea
-          ref={inputRef}
-          value={input}
-          onChange={(e) => {
-            setInput(e.target.value);
-            updateSuggestions(e.target.value);
-          }}
-          placeholder={composerPlaceholder}
-          rows={1}
-          disabled={pending}
-          onKeyDown={(e) => {
-            if (e.key === 'ArrowDown' && suggestions.length > 0) {
-              e.preventDefault();
-              setSelectedIdx((i) => Math.min(i + 1, suggestions.length - 1));
-            } else if (e.key === 'ArrowUp' && suggestions.length > 0) {
-              e.preventDefault();
-              setSelectedIdx((i) => Math.max(i - 1, -1));
-            } else if (e.key === 'Escape' && (suggestions.length > 0 || topicSuggestions.length > 0)) {
-              e.preventDefault();
-              clearSuggest();
-            } else if (e.key === 'Enter' && !e.shiftKey) {
-              e.preventDefault();
-              if (selectedIdx >= 0 && suggestions[selectedIdx]) pickSuggestion(suggestions[selectedIdx]);
-              else submitTyped();
-            }
-          }}
-        />
-        <button type="submit" disabled={pending || !input.trim()} aria-label="Ask">
-          {pending ? <Loader2 size={18} className="spin" aria-hidden="true" /> : <ArrowUp size={18} aria-hidden="true" />}
-        </button>
-      </form>
-    </div>
+    <Composer
+      ref={composerRef}
+      pending={pending}
+      placeholder={composerPlaceholder}
+      fuseRef={fuseRef}
+      topicsFuseRef={topicsFuseRef}
+      onSubmit={askAgent}
+      onPickSuggestion={pickSuggestion}
+      onPickTopic={pickTopic}
+    />
   );
 
   const shellClass =
@@ -829,6 +729,175 @@ export function ChatBox() {
     </div>
   );
 }
+
+/** Imperative surface the shell uses to drive the composer without owning
+ *  its render-on-every-keystroke input state. */
+type ComposerHandle = {
+  focus: () => void;
+  setValue: (v: string) => void;
+  clear: () => void;
+};
+
+type ComposerProps = {
+  pending: boolean;
+  placeholder: string;
+  fuseRef: RefObject<Fuse<IndexedQA> | null>;
+  topicsFuseRef: RefObject<Fuse<TopicCount> | null>;
+  onSubmit: (text: string) => void;
+  onPickSuggestion: (hit: IndexedQA) => void;
+  onPickTopic: (topic: string) => void;
+};
+
+/** The search/ask box + typeahead. Owns `input` and the suggestion state
+ *  locally so a keystroke re-renders only this subtree — the sidebar and the
+ *  transcript stay put. The parent reaches in via ref for prefill/clear/focus.
+ *  Fuse searches are still debounced (170ms) so they don't run per keystroke. */
+const Composer = forwardRef<ComposerHandle, ComposerProps>(function Composer(
+  { pending, placeholder, fuseRef, topicsFuseRef, onSubmit, onPickSuggestion, onPickTopic },
+  ref,
+) {
+  const [input, setInput] = useState('');
+  const [suggestions, setSuggestions] = useState<IndexedQA[]>([]);
+  const [selectedIdx, setSelectedIdx] = useState(-1);
+  const [topicSuggestions, setTopicSuggestions] = useState<TopicCount[]>([]);
+  const suggestTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const inputRef = useRef<HTMLTextAreaElement | null>(null);
+
+  function clearSuggest() {
+    if (suggestTimer.current) clearTimeout(suggestTimer.current);
+    setSuggestions([]);
+    setTopicSuggestions([]);
+    setSelectedIdx(-1);
+  }
+
+  useImperativeHandle(ref, () => ({
+    focus: () => inputRef.current?.focus(),
+    setValue: (v: string) => setInput(v),
+    clear: () => {
+      setInput('');
+      clearSuggest();
+    },
+  }));
+
+  function updateSuggestions(value: string) {
+    const v = value.trim();
+    if (suggestTimer.current) clearTimeout(suggestTimer.current);
+    setSelectedIdx(-1);
+    if (v.length < 2) {
+      setSuggestions([]);
+      setTopicSuggestions([]);
+      return;
+    }
+    // Debounce the Fuse searches (questions + topics) so they don't run on
+    // every keystroke — the textarea stays instant.
+    suggestTimer.current = setTimeout(() => {
+      setSuggestions(fuseRef.current ? fuseRef.current.search(v, { limit: MAX_SUGGESTIONS }).map((h) => h.item) : []);
+      setTopicSuggestions(topicsFuseRef.current ? topicsFuseRef.current.search(v, { limit: 4 }).map((h) => h.item) : []);
+      setSelectedIdx(-1);
+    }, 170);
+  }
+
+  function submit() {
+    const q = input;
+    setInput('');
+    clearSuggest();
+    onSubmit(q);
+  }
+
+  function choose(hit: IndexedQA) {
+    setInput('');
+    clearSuggest();
+    onPickSuggestion(hit);
+  }
+
+  function chooseTopic(topic: string) {
+    setInput('');
+    clearSuggest();
+    onPickTopic(topic);
+  }
+
+  return (
+    <div className="composer">
+      {(suggestions.length > 0 || topicSuggestions.length > 0) && (
+        <ul className="suggestions" role="listbox" aria-label="Matching questions and clip topics">
+          {topicSuggestions.length > 0 && (
+            <li className="suggestion-topics" role="presentation">
+              <div className="suggestion-topics-label">Jump to clips on</div>
+              <div className="suggestion-topics-chips">
+                {topicSuggestions.map((t) => (
+                  <button
+                    key={t.t}
+                    type="button"
+                    className="suggestion-topic"
+                    onMouseDown={(e) => {
+                      e.preventDefault();
+                      chooseTopic(t.t);
+                    }}
+                  >
+                    <Play size={10} fill="currentColor" aria-hidden="true" /> {t.t}
+                    {t.n ? <span className="suggestion-topic-n">{t.n}</span> : null}
+                  </button>
+                ))}
+              </div>
+            </li>
+          )}
+          {suggestions.map((s, i) => (
+            <li
+              key={`${s.u}-${i}`}
+              role="option"
+              aria-selected={i === selectedIdx}
+              className={i === selectedIdx ? 'sel' : ''}
+              onMouseDown={(e) => {
+                e.preventDefault();
+                choose(s);
+              }}
+            >
+              <div className="suggestion-q">{s.q}</div>
+              <div className="suggestion-t">{s.t}</div>
+            </li>
+          ))}
+        </ul>
+      )}
+      <form
+        onSubmit={(e) => {
+          e.preventDefault();
+          submit();
+        }}
+      >
+        <textarea
+          ref={inputRef}
+          value={input}
+          onChange={(e) => {
+            setInput(e.target.value);
+            updateSuggestions(e.target.value);
+          }}
+          placeholder={placeholder}
+          rows={1}
+          disabled={pending}
+          onKeyDown={(e) => {
+            if (e.key === 'ArrowDown' && suggestions.length > 0) {
+              e.preventDefault();
+              setSelectedIdx((i) => Math.min(i + 1, suggestions.length - 1));
+            } else if (e.key === 'ArrowUp' && suggestions.length > 0) {
+              e.preventDefault();
+              setSelectedIdx((i) => Math.max(i - 1, -1));
+            } else if (e.key === 'Escape' && (suggestions.length > 0 || topicSuggestions.length > 0)) {
+              e.preventDefault();
+              clearSuggest();
+            } else if (e.key === 'Enter' && !e.shiftKey) {
+              e.preventDefault();
+              if (selectedIdx >= 0 && suggestions[selectedIdx]) choose(suggestions[selectedIdx]);
+              else submit();
+            }
+          }}
+        />
+        <button type="submit" disabled={pending || !input.trim()} aria-label="Ask">
+          {pending ? <Loader2 size={18} className="spin" aria-hidden="true" /> : <ArrowUp size={18} aria-hidden="true" />}
+        </button>
+      </form>
+    </div>
+  );
+});
 
 function Trace({ trace, hasAnswer }: { trace: Step[]; hasAnswer: boolean }) {
   const byPhase: Partial<Record<Step['phase'], Step>> = {};

@@ -1,96 +1,78 @@
 ---
-// Top bar for Starlight content routes (Articles / Journey / future pages).
-// Light, to match the chat app shell. The chat home has no header (its brand
-// lives in the sidebar); content pages keep this bar because Starlight needs
-// it for the mobile menu toggle + search. Single source of truth for the bar.
-import Search from '@astrojs/starlight/components/Search.astro';
-// `showSearch` is true on Starlight routes (pagefind is present); custom
-// routes that aren't Starlight pages pass false to avoid rendering it.
-interface Props { showSearch?: boolean }
-const { showSearch = true } = Astro.props;
+// Starlight header override → matches the shared app header (AppShell's bar):
+// a sidebar-toggle icon + the page title, no inline nav (nav lives in the
+// shared AppSidebar). On desktop the toggle collapses Starlight's sidebar
+// rail; on mobile Starlight's own menu button handles the drawer.
+const route = (Astro.locals as { starlightRoute?: { entry?: { data?: { title?: string } } } }).starlightRoute;
+const title = route?.entry?.data?.title ?? '';
 ---
 
 <div class="site-header">
-  <a href="/" class="brand">
-    <img src="/icon-full.png" alt="" class="brand-mark" />
-    <span>Ask the Abolitionist</span>
-  </a>
-  <nav class="site-nav">
-    <a href="/questions/">Questions</a>
-    <a href="/bingo/">Bingo</a>
-    <a href="/pages/">Articles</a>
-    <a href="/pages/journey/">Journey</a>
-    <a href="/about/">About</a>
-    {showSearch && <div class="site-search"><Search /></div>}
-    <a
-      href="https://github.com/ddrscott/abolitionist.ljs.app"
-      class="gh-link"
-      rel="noopener"
-      aria-label="View source on GitHub"
-      title="View source on GitHub"
-    >
-      <svg viewBox="0 0 16 16" width="20" height="20" aria-hidden="true" focusable="false"
-        ><path
-          fill="currentColor"
-          d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z"
-        ></path></svg
-      >
-    </a>
-  </nav>
+  <button class="site-header__menu" type="button" aria-label="Toggle sidebar" data-sl-toggle>
+    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="2" stroke-linecap="round" aria-hidden="true">
+      <path d="M3 6h18M3 12h18M3 18h18"></path>
+    </svg>
+  </button>
+  <span class="site-header__title">{title}</span>
 </div>
 
+<script is:inline>
+  document.addEventListener('click', function (e) {
+    if (e.target.closest && e.target.closest('[data-sl-toggle]')) {
+      document.documentElement.classList.toggle('sl-collapsed');
+    }
+  });
+</script>
+
 <style is:global>
+  /* Match AppShell's bar height so every header is the same size. */
+  :root { --sl-nav-height: 3.4375rem; }
+
   .site-header {
     display: flex;
-    justify-content: space-between;
     align-items: center;
-    gap: 1rem;
-    padding: 0 1.25rem;
-    min-height: var(--sl-nav-height, 4rem);
+    gap: 0.5rem;
+    padding: 0 0.7rem;
+    min-height: var(--sl-nav-height);
     height: 100%;
     box-sizing: border-box;
-    /* Light, to match the chat app shell. */
     background: var(--ar-paper);
-    color: var(--ar-ink);
-    border-bottom: 1px solid var(--ar-secondary);
-    box-shadow: none;
-    position: sticky;
-    top: 0;
-    z-index: 50;
-  }
-  .site-header .brand {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.55rem;
-    font-family: var(--ar-font-display, 'Cinzel Decorative', serif);
-    font-size: 1.1rem;
     color: var(--ar-primary);
-    text-decoration: none;
+    border-bottom: 1px solid var(--ar-secondary);
+  }
+  .site-header__menu {
+    display: inline-grid;
+    place-items: center;
+    width: 40px;
+    height: 40px;
+    border: none;
+    background: transparent;
+    color: var(--ar-primary);
+    border-radius: var(--ar-radius-btn);
+    cursor: pointer;
+    flex: none;
+  }
+  .site-header__menu:hover { background: var(--ar-blush); }
+  .site-header__title {
+    font-family: var(--ar-font-display);
+    font-weight: 700;
+    color: var(--ar-primary);
+    font-size: 1rem;
+    overflow: hidden;
+    text-overflow: ellipsis;
     white-space: nowrap;
   }
-  .site-header .brand:hover { color: var(--ar-tertiary); }
-  .site-header .brand-mark { width: 28px; height: 28px; display: block; border-radius: 4px; }
-  .site-header .site-nav {
-    display: inline-flex;
-    align-items: center;
-    gap: 1.1rem;
-    font-family: var(--ar-font-caps, 'Oswald', sans-serif);
-    font-size: 0.8rem;
-    letter-spacing: 0.04em;
-    text-transform: uppercase;
+
+  /* Desktop: our toggle collapses Starlight's sidebar rail. */
+  @media (min-width: 50rem) {
+    html.sl-collapsed .sidebar-pane { display: none !important; }
   }
-  .site-header .site-nav > a {
-    color: var(--ar-primary);
-    text-decoration: none;
+  /* Mobile: Starlight's own menu button drives the drawer — hide ours so
+     there aren't two toggles. */
+  @media (max-width: 50rem) {
+    .site-header__menu { display: none; }
   }
-  .site-header .site-nav > a:hover { color: var(--ar-tertiary); }
-  .site-header .site-nav a.gh-link {
-    display: inline-flex;
-    align-items: center;
-    color: var(--ar-secondary);
-  }
-  .site-header .site-nav a.gh-link:hover { color: var(--ar-primary); }
-  .site-header .site-search { display: inline-flex; align-items: center; }
 
   /* Neutralize Starlight's default header chrome so only our bar shows, but
      KEEP the mobile menu toggle (Starlight renders it as a sibling). */
@@ -105,11 +87,4 @@ const { showSearch = true } = Astro.props;
   }
   :root header.header starlight-menu-button { color: var(--ar-primary); }
   :root .page > .main-frame { border-top: 0 !important; }
-
-  /* Narrow screens: hide the inline header search (the page still has search
-     elsewhere) and tighten nav so it doesn't crowd the menu button. */
-  @media (max-width: 50rem) {
-    .site-header .site-search { display: none; }
-    .site-header .site-nav { gap: 0.8rem; font-size: 0.72rem; }
-  }
 </style>

@@ -1,5 +1,5 @@
 ---
-import SiteHeader from '@/components/SiteHeader.astro';
+import AppShell from '@/components/AppShell.astro';
 import '@/styles/about.css';
 
 const YT = 'https://www.youtube.com/@AbolitionistsRising';
@@ -31,9 +31,9 @@ const DISCORD = 'https://discord.gg/jfUrwKsPcx';
       data-api="https://plausible.ljs.app/api/event"
       src="https://plausible.ljs.app/js/script.js"></script>
   </head>
-  <body class="app">
-    <header class="topbar"><SiteHeader showSearch={false} /></header>
-    <main class="about-main">
+  <body>
+    <AppShell barTitle="About">
+      <main class="about-main">
       <h1>About</h1>
       <p class="about-tagline">Saving babies with data.</p>
 
@@ -93,6 +93,7 @@ const DISCORD = 'https://discord.gg/jfUrwKsPcx';
         <a href="https://leftjoinstudio.com" rel="noopener">Left Join Studio</a>.
         <a href="/pages/legal/privacy/">Privacy</a> · <a href="/pages/legal/terms/">Terms</a>
       </p>
-    </main>
+      </main>
+    </AppShell>
   </body>
 </html>

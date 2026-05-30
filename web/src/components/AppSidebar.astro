@@ -1,0 +1,49 @@
+---
+/**
+ * THE sidebar. Every page renders exactly this — via AppShell, or via
+ * Starlight's Sidebar slot (CustomSidebar wraps it). Cross-page nav is
+ * single-sourced from lib/nav.ts; page-specific extras (recent chats,
+ * article TOC, journey list) come through the default <slot/>.
+ */
+import { NAV, NAV_EXTERNAL } from '@/lib/nav';
+import '@/styles/app-shell.css';
+
+const here = Astro.url.pathname.replace(/\/+$/, '') || '/';
+const isCur = (href: string) => here === (href.replace(/\/+$/, '') || '/');
+---
+
+<nav class="app-sidebar" aria-label="Site sections">
+  <a href="/" class="app-sidebar__brand">
+    <img src="/icon-full.png" alt="" width="26" height="26" />
+    <span>Ask the Abolitionist</span>
+  </a>
+
+  <a href="/" class="app-sidebar__cta">
+    <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <path d="M12 5v14M5 12h14"></path>
+    </svg>
+    Ask a question
+  </a>
+
+  <div class="app-sidebar__nav">
+    {NAV.map((it) => (
+      <a href={it.href} aria-current={isCur(it.href) ? 'page' : undefined}>{it.label}</a>
+    ))}
+    <div class="app-sidebar__nav-sep" aria-hidden="true"></div>
+    {NAV_EXTERNAL.map((it) => (
+      <a href={it.href} class="ext" rel="noopener">{it.label} ↗</a>
+    ))}
+  </div>
+
+  <div class="app-sidebar__extra"><slot /></div>
+
+  <div class="app-sidebar__foot">
+    <p>Saving babies with data by <a href="https://askscottpierce.com" rel="noopener">Scott Pierce</a></p>
+    <div class="app-sidebar__footlinks">
+      <a href="/about/">About</a><span aria-hidden="true">·</span>
+      <a href="/pages/legal/privacy/">Privacy</a><span aria-hidden="true">·</span>
+      <a href="/pages/legal/terms/">Terms</a>
+    </div>
+  </div>
+</nav>

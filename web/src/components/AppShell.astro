@@ -1,0 +1,66 @@
+---
+/**
+ * The persistent app frame: the one shared sidebar (a permanent rail on
+ * desktop, a left drawer on mobile) + a main column with a mobile-only top
+ * bar (hamburger). Every page renders inside this.
+ *
+ * Slots:
+ *   - default  → page content (goes in the main column)
+ *   - "sidebar" → page-specific sidebar extras (forwarded into AppSidebar)
+ *   - "bar"     → extra controls for the mobile top bar
+ *
+ * The hamburger toggles `.is-open` on the shell via event delegation, so any
+ * element with `data-shell-toggle` (e.g. a React button inside an island)
+ * opens it, and any `data-shell-close` element (scrim, links) closes it.
+ */
+import AppSidebar from '@/components/AppSidebar.astro';
+// `bar` renders the mobile top bar (hamburger). The home page sets it false
+// because ChatBox supplies its own chat-bar with a data-shell-toggle button.
+interface Props { barTitle?: string; bar?: boolean }
+const { barTitle, bar = true } = Astro.props;
+---
+
+<div class="app-shell" data-app-shell>
+  <aside class="app-shell__sidebar">
+    <AppSidebar><slot name="sidebar" /></AppSidebar>
+  </aside>
+
+  <div class="app-shell__scrim" data-shell-close aria-hidden="true"></div>
+
+  <div class="app-shell__main">
+    {bar && (
+      <header class="app-shell__bar">
+        <button class="app-shell__menu" type="button" data-shell-toggle aria-label="Toggle sidebar">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+            stroke-width="2" stroke-linecap="round" aria-hidden="true">
+            <path d="M3 6h18M3 12h18M3 18h18"></path>
+          </svg>
+        </button>
+        <span class="app-shell__bartitle" id="app-shell-title">{barTitle}</span>
+        <slot name="bar" />
+      </header>
+    )}
+    <div class="app-shell__content"><slot /></div>
+  </div>
+</div>
+
+<script is:inline>
+  (function () {
+    var shell = document.querySelector('[data-app-shell]');
+    if (!shell) return;
+    var mobile = function () { return window.matchMedia('(max-width: 860px)').matches; };
+    document.addEventListener('click', function (e) {
+      var n = e.target && e.target.closest ? e.target : null;
+      if (!n) return;
+      if (n.closest('[data-shell-toggle]')) {
+        // Mobile: open/close the drawer. Desktop: collapse/expand the rail.
+        shell.classList.toggle(mobile() ? 'is-open' : 'is-collapsed');
+      } else if (n.closest('[data-shell-close]')) {
+        shell.classList.remove('is-open');
+      }
+    });
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape') shell.classList.remove('is-open');
+    });
+  })();
+</script>

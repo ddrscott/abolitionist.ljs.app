@@ -660,11 +660,12 @@ body.app {
 .topnav-extern { color: var(--ar-secondary) !important; }
 
 /* --- app shell row ------------------------------------------------- */
-.app-shell {
+/* Home is a full-height, no-page-scroll app (chat scrolls internally), so
+   here the shell fills body.app rather than min-height:100vh. Scoped to
+   body.app so the shared app-shell.css governs every other page. */
+body.app .app-shell {
   flex: 1;
   min-height: 0;
-  display: flex;
-  position: relative;
 }
 
 /* --- sidebar ------------------------------------------------------- */

@@ -1,0 +1,1180 @@
+    /* =====================================================================
+       Abolitionists Rising — Design Tokens v1 (abridged for this page)
+       Display fonts are Google-Fonts stand-ins for the licensed Hermona
+       Vintage + Brothers used on production.
+       ===================================================================== */
+    :root {
+      /* color */
+      --ar-primary:        #430607;
+      --ar-primary-dark:   #750A0C;
+      --ar-primary-deep:   #2F0405;
+      --ar-secondary:      #C49A6E;
+      --ar-secondary-cream:#F8F2ED;
+      --ar-tertiary:       #CC3206;
+      --ar-tertiary-hover: #E93807;
+      --ar-base:           #230102;
+      --ar-gold:           #FFD64F;
+      --ar-gold-border:    #FFC10A;
+      --ar-ink:            #111;
+      --ar-paper:          #FBF6EE;   /* warm parchment, not stark white */
+      --ar-paper-clean:    #FFFFFF;
+      --ar-blush:          #FDE8E8;
+      --ar-footer:         #0A2029;
+      --ar-overlay:        rgba(35, 1, 2, 0.72);
+
+      /* type */
+      --ar-font-body:      "EB Garamond", Georgia, serif;
+      --ar-font-display:   "Cinzel Decorative", "IM Fell English SC", "EB Garamond", serif; /* Hermona stand-in */
+      --ar-font-caps:      "Oswald", Impact, sans-serif;                                     /* Brothers stand-in */
+
+      --ar-h1:       clamp(2rem, 6vw + 1rem, 3.5rem);
+      --ar-h2:       clamp(1.75rem, 4.5vw + 1rem, 2.75rem);
+      --ar-text-body: clamp(1.0625rem, 0.5vw + 0.95rem, 1.1875rem); /* 17 → 19px */
+      --ar-leading:   1.55;
+
+      /* shape + motion */
+      --ar-radius-btn:  5px;
+      --ar-radius-card: 0;
+      --ar-ease:        cubic-bezier(.2, .8, .2, 1);
+      --ar-duration:    0.3s;
+
+      /* safe areas */
+      --safe-top: env(safe-area-inset-top, 0);
+      --safe-bottom: env(safe-area-inset-bottom, 0);
+    }
+
+    /* ---------- Reset ------------------------------------------------ */
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; scroll-padding-top: 120px; }
+    body {
+      margin: 0;
+      font-family: var(--ar-font-body);
+      font-size: var(--ar-text-body);
+      line-height: var(--ar-leading);
+      color: var(--ar-ink);
+      background: var(--ar-paper);
+      /* Subtle paper texture via repeating gradient */
+      background-image:
+        radial-gradient(at 20% 10%, rgba(196, 154, 110, 0.08), transparent 50%),
+        radial-gradient(at 80% 90%, rgba(67, 6, 7, 0.05), transparent 40%);
+      background-attachment: fixed;
+    }
+    a { color: var(--ar-tertiary); }
+    a:hover, a:focus { color: var(--ar-tertiary-hover); }
+    button { font: inherit; cursor: pointer; }
+    p { margin: 0 0 1em; }
+
+    /* =====================================================================
+       Progress bar (reading progress)
+       ===================================================================== */
+    .progress {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      height: 3px;
+      background: transparent;
+      z-index: 60;
+      pointer-events: none;
+    }
+    .progress__bar {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--ar-tertiary), var(--ar-gold));
+      transition: width 0.1s linear;
+    }
+
+    /* =====================================================================
+       Sticky header (oxblood → black gradient)
+       ===================================================================== */
+    .header-stack {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      box-shadow: 0 2px 20px rgba(0,0,0,0.3);
+    }
+    .header {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      padding: calc(0.9rem + var(--safe-top)) 1rem 0.9rem;
+      background: linear-gradient(90deg, var(--ar-primary) 5%, #000);
+      color: var(--ar-secondary-cream);
+    }
+    .header__mark {
+      width: 34px; height: 34px;
+      display: grid; place-items: center;
+      border: 1.5px solid var(--ar-secondary);
+      border-radius: 50%;
+      flex: 0 0 auto;
+    }
+    .header__mark svg { width: 20px; height: 20px; }
+    .header__title {
+      font-family: var(--ar-font-caps);
+      font-weight: 500;
+      font-size: 0.8rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      line-height: 1.2;
+      flex: 1;
+      min-width: 0;
+    }
+    .header__title small {
+      display: block;
+      font-size: 0.65rem;
+      letter-spacing: 0.2em;
+      color: var(--ar-secondary);
+      font-weight: 400;
+    }
+    .header__toc {
+      background: transparent;
+      border: 1.5px solid var(--ar-secondary);
+      color: var(--ar-secondary-cream);
+      border-radius: var(--ar-radius-btn);
+      padding: 0.4rem 0.7rem;
+      font-family: var(--ar-font-caps);
+      font-size: 0.75rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      transition: background var(--ar-duration) var(--ar-ease);
+    }
+    .header__toc:hover { background: rgba(196, 154, 110, 0.15); }
+
+    /* Article indicator — second sticky bar */
+    .indicator {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      padding: 0.5rem 1rem;
+      background: var(--ar-primary-deep);
+      border-top: 1px solid rgba(196, 154, 110, 0.28);
+      color: var(--ar-secondary-cream);
+      max-height: 44px;
+      overflow: hidden;
+      transition: max-height 0.3s var(--ar-ease),
+                  padding 0.3s var(--ar-ease),
+                  border-color 0.3s var(--ar-ease),
+                  opacity 0.3s var(--ar-ease);
+      opacity: 1;
+    }
+    .indicator.hidden {
+      max-height: 0;
+      padding-top: 0;
+      padding-bottom: 0;
+      border-color: transparent;
+      opacity: 0;
+    }
+    .indicator__num {
+      font-family: var(--ar-font-caps);
+      font-size: 0.68rem;
+      font-weight: 600;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--ar-secondary);
+      white-space: nowrap;
+      flex: 0 0 auto;
+    }
+    .indicator__divider {
+      width: 1px;
+      height: 14px;
+      background: rgba(196, 154, 110, 0.4);
+      flex: 0 0 auto;
+    }
+    .indicator__title {
+      font-family: var(--ar-font-display);
+      font-weight: 700;
+      font-size: 0.95rem;
+      line-height: 1.1;
+      color: var(--ar-secondary-cream);
+      flex: 1;
+      min-width: 0;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+    .indicator__count {
+      font-family: var(--ar-font-caps);
+      font-size: 0.68rem;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      color: var(--ar-secondary);
+      font-variant-numeric: tabular-nums;
+      flex: 0 0 auto;
+    }
+
+    /* =====================================================================
+       Hero plate — mimics engraved broadside title block
+       ===================================================================== */
+    .hero {
+      position: relative;
+      padding: 3rem 1.25rem 3.5rem;
+      color: var(--ar-secondary-cream);
+      background:
+        linear-gradient(180deg, var(--ar-overlay), var(--ar-overlay)),
+        radial-gradient(ellipse at 50% 0%, #5a0a0b 0%, var(--ar-primary) 40%, var(--ar-base) 100%);
+      text-align: center;
+      overflow: hidden;
+    }
+    .hero::before, .hero::after {
+      content: "";
+      position: absolute;
+      left: 50%; transform: translateX(-50%);
+      width: min(80%, 320px);
+      height: 1px;
+      background: linear-gradient(90deg, transparent, var(--ar-secondary) 30%, var(--ar-secondary) 70%, transparent);
+    }
+    .hero::before { top: 1.25rem; }
+    .hero::after  { bottom: 1.25rem; }
+    .hero__eyebrow {
+      font-family: var(--ar-font-caps);
+      font-weight: 400;
+      font-size: 0.75rem;
+      letter-spacing: 0.3em;
+      text-transform: uppercase;
+      color: var(--ar-secondary);
+      margin-bottom: 1rem;
+    }
+    .hero__title {
+      font-family: var(--ar-font-display);
+      font-weight: 700;
+      font-size: var(--ar-h1);
+      line-height: 1.1;
+      margin: 0 0 1rem;
+      color: var(--ar-secondary-cream);
+      text-shadow: 0 2px 0 rgba(0,0,0,0.3);
+    }
+    .hero__subtitle {
+      font-family: var(--ar-font-caps);
+      font-size: 0.85rem;
+      letter-spacing: 0.25em;
+      text-transform: uppercase;
+      color: var(--ar-secondary);
+      margin: 0;
+    }
+    .hero__flourish {
+      margin: 1.25rem auto 0;
+      display: block;
+      color: var(--ar-secondary);
+      width: 60px;
+    }
+
+    /* =====================================================================
+       Document container
+       ===================================================================== */
+    .doc {
+      max-width: 42rem;
+      margin: 0 auto;
+      padding: 2rem 1.1rem 6rem;
+    }
+    .source {
+      display: block;
+      margin: 0 auto 1.75rem;
+      padding: 0.9rem 1rem;
+      background: rgba(196, 154, 110, 0.12);
+      border-left: 3px solid var(--ar-secondary);
+      border-radius: 2px;
+      font-size: 0.88rem;
+      line-height: 1.5;
+      color: #3a2a24;
+    }
+    .source__label {
+      display: block;
+      font-family: var(--ar-font-caps);
+      font-size: 0.65rem;
+      font-weight: 600;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--ar-primary);
+      margin-bottom: 0.3rem;
+    }
+    .source a {
+      color: var(--ar-primary);
+      font-weight: 500;
+    }
+
+    .preamble {
+      font-size: 1.05em;
+      color: var(--ar-ink);
+      padding: 1.25rem 1.25rem;
+      border-top: 1px solid var(--ar-secondary);
+      border-bottom: 1px solid var(--ar-secondary);
+      background: linear-gradient(180deg, rgba(196,154,110,0.06), transparent);
+      margin-bottom: 2.5rem;
+    }
+    .preamble__callout {
+      margin-top: 1rem;
+      text-align: center;
+      font-family: var(--ar-font-display);
+      font-weight: 700;
+      font-size: 1.25rem;
+      color: var(--ar-primary);
+      line-height: 1.3;
+    }
+
+    /* =====================================================================
+       Article card — the signature "engraved parchment plate"
+       ===================================================================== */
+    .article {
+      margin: 0 -0.25rem 2.25rem;
+      padding: 1.75rem 1.25rem 1.25rem;
+      background: var(--ar-paper-clean);
+      border: 1px solid var(--ar-secondary);
+      border-radius: var(--ar-radius-card);
+      position: relative;
+      box-shadow:
+        0 0 0 4px var(--ar-paper-clean),
+        0 0 0 5px var(--ar-secondary),
+        0 10px 30px -15px rgba(67, 6, 7, 0.25);
+      scroll-margin-top: 80px;
+    }
+    .article__number {
+      display: inline-block;
+      font-family: var(--ar-font-caps);
+      font-size: 0.7rem;
+      font-weight: 500;
+      letter-spacing: 0.3em;
+      text-transform: uppercase;
+      color: var(--ar-secondary);
+      margin-bottom: 0.35rem;
+    }
+    .article__title {
+      font-family: var(--ar-font-display);
+      font-weight: 700;
+      font-size: var(--ar-h2);
+      line-height: 1.15;
+      color: var(--ar-primary);
+      margin: 0 0 1rem;
+      letter-spacing: -0.01em;
+    }
+    .article__rule {
+      width: 48px;
+      height: 2px;
+      background: var(--ar-tertiary);
+      margin: 0 0 1.4rem;
+      border: none;
+    }
+    .article__section {
+      margin-bottom: 1.25rem;
+    }
+    .article__label {
+      display: inline-block;
+      font-family: var(--ar-font-caps);
+      font-weight: 600;
+      font-size: 0.72rem;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      padding: 0.2rem 0.55rem;
+      border-radius: 3px;
+      margin-right: 0.5rem;
+      vertical-align: 0.1em;
+    }
+    .article__label--affirm {
+      background: var(--ar-primary);
+      color: var(--ar-secondary-cream);
+    }
+    .article__label--deny {
+      background: var(--ar-ink);
+      color: var(--ar-secondary);
+    }
+
+    /* =====================================================================
+       Scripture reference "chip"
+       ===================================================================== */
+    .ref {
+      display: inline-block;
+      min-width: 22px;
+      padding: 0 6px;
+      margin: 0 2px;
+      font-family: var(--ar-font-caps);
+      font-size: 0.68em;
+      font-weight: 600;
+      line-height: 1.5;
+      color: var(--ar-tertiary);
+      background: rgba(204, 50, 6, 0.08);
+      border: 1px solid rgba(204, 50, 6, 0.25);
+      border-radius: 999px;
+      cursor: pointer;
+      vertical-align: 0.25em;
+      text-align: center;
+      transition: background var(--ar-duration) var(--ar-ease),
+                  transform var(--ar-duration) var(--ar-ease);
+      -webkit-tap-highlight-color: transparent;
+    }
+    .ref:hover, .ref:focus-visible {
+      background: var(--ar-tertiary);
+      color: var(--ar-paper-clean);
+      outline: none;
+      transform: translateY(-1px);
+    }
+    .ref:active { transform: translateY(0); }
+
+    /* =====================================================================
+       Scripture bottom-sheet (popup)
+       ===================================================================== */
+    .sheet-scrim {
+      position: fixed; inset: 0;
+      background: rgba(0,0,0,0);
+      z-index: 100;
+      pointer-events: none;
+      transition: background var(--ar-duration) var(--ar-ease);
+    }
+    .sheet-scrim.open {
+      background: rgba(35, 1, 2, 0.32); /* lighter so article peeks through and feels tappable */
+      pointer-events: auto;
+      cursor: pointer;
+    }
+    .sheet {
+      position: fixed;
+      left: 0; right: 0; bottom: 0;
+      max-height: 75vh;
+      background: var(--ar-paper-clean);
+      border-top: 3px solid var(--ar-secondary);
+      border-radius: 18px 18px 0 0;
+      transform: translateY(100%);
+      transition: transform 0.35s var(--ar-ease);
+      z-index: 101;
+      box-shadow: 0 -20px 50px rgba(0,0,0,0.35);
+      padding-bottom: calc(1rem + var(--safe-bottom));
+      display: flex;
+      flex-direction: column;
+    }
+    .sheet.open { transform: translateY(0); }
+    .sheet__handle {
+      width: 48px;
+      height: 4px;
+      background: var(--ar-secondary);
+      border-radius: 2px;
+      margin: 0.65rem auto 0;
+      flex: 0 0 auto;
+    }
+    .sheet__head {
+      padding: 0.75rem 3.5rem 0.5rem 1.25rem; /* right padding leaves room for close pill */
+      border-bottom: 1px solid rgba(196, 154, 110, 0.4);
+    }
+    .sheet__eyebrow {
+      font-family: var(--ar-font-caps);
+      font-size: 0.7rem;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--ar-secondary);
+    }
+    .sheet__title {
+      font-family: var(--ar-font-display);
+      font-weight: 700;
+      font-size: 1.15rem;
+      color: var(--ar-primary);
+      margin: 0;
+    }
+    .sheet__close {
+      position: absolute;
+      top: 0.75rem;
+      right: 0.85rem;
+      width: 36px;
+      height: 36px;
+      display: grid;
+      place-items: center;
+      background: var(--ar-paper);
+      border: 1.5px solid var(--ar-secondary);
+      border-radius: 999px;
+      color: var(--ar-primary);
+      font-size: 1.25rem;
+      line-height: 1;
+      padding: 0;
+      cursor: pointer;
+      z-index: 2;
+      transition: background var(--ar-duration) var(--ar-ease),
+                  transform var(--ar-duration) var(--ar-ease);
+      -webkit-tap-highlight-color: transparent;
+    }
+    .sheet__close:hover {
+      background: var(--ar-primary);
+      color: var(--ar-secondary-cream);
+    }
+    .sheet__close:active { transform: scale(0.92); }
+    .sheet__body {
+      padding: 0.75rem 1.25rem 1rem;
+      overflow-y: auto;
+      -webkit-overflow-scrolling: touch;
+      flex: 1 1 auto;
+    }
+    .sheet__intro {
+      font-size: 0.92rem;
+      color: #555;
+      margin: 0 0 0.75rem;
+    }
+
+    /* Translation picker — segmented control */
+    .sheet__picker {
+      display: flex;
+      gap: 4px;
+      padding: 4px;
+      margin: 0 0 1rem;
+      background: var(--ar-paper);
+      border: 1px solid rgba(196, 154, 110, 0.5);
+      border-radius: 999px;
+    }
+    .picker-chip {
+      flex: 1;
+      padding: 0.45rem 0.5rem;
+      background: transparent;
+      border: none;
+      border-radius: 999px;
+      font-family: var(--ar-font-caps);
+      font-size: 0.7rem;
+      font-weight: 600;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: #777;
+      cursor: pointer;
+      transition: background var(--ar-duration) var(--ar-ease),
+                  color var(--ar-duration) var(--ar-ease);
+      -webkit-tap-highlight-color: transparent;
+    }
+    .picker-chip:hover { color: var(--ar-primary); }
+    .picker-chip[aria-selected="true"] {
+      background: var(--ar-primary);
+      color: var(--ar-secondary-cream);
+      box-shadow: 0 1px 3px rgba(67, 6, 7, 0.25);
+    }
+    .picker-chip[disabled] {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+    .picker-chip small {
+      display: block;
+      font-size: 0.55rem;
+      letter-spacing: 0.1em;
+      margin-top: 2px;
+      opacity: 0.7;
+      font-weight: 400;
+    }
+    .sheet__refs {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+    }
+    .sheet__refs li {
+      padding: 0.85rem 0.95rem;
+      background: var(--ar-paper);
+      border: 1px solid rgba(196, 154, 110, 0.5);
+      border-radius: var(--ar-radius-btn);
+    }
+    .sheet__refs .ref-head {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 0.75rem;
+      margin-bottom: 0.5rem;
+    }
+    .sheet__refs .ref-name {
+      font-family: var(--ar-font-display);
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: var(--ar-primary);
+    }
+    .sheet__refs .ref-ctx {
+      font-family: var(--ar-font-caps);
+      font-size: 0.65rem;
+      font-weight: 600;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--ar-tertiary);
+      text-decoration: none;
+      white-space: nowrap;
+      border-bottom: 1px solid rgba(204, 50, 6, 0.35);
+      padding-bottom: 1px;
+    }
+    .sheet__refs .ref-ctx:hover {
+      color: var(--ar-tertiary-hover);
+      border-color: var(--ar-tertiary-hover);
+    }
+    .sheet__refs .ref-body {
+      font-family: var(--ar-font-body);
+      font-size: 1rem;
+      line-height: 1.55;
+      color: #2a1f1d;
+      font-style: italic;
+    }
+    .sheet__refs .ref-body .vnum {
+      font-family: var(--ar-font-caps);
+      font-size: 0.65em;
+      font-weight: 600;
+      color: var(--ar-tertiary);
+      vertical-align: 0.3em;
+      margin: 0 0.25em 0 0.15em;
+      font-style: normal;
+    }
+    .sheet__refs .ref-body.loading { color: #888; font-style: italic; }
+    .sheet__refs .ref-body.error {
+      color: #8a4a00;
+      font-style: normal;
+      font-size: 0.9rem;
+    }
+    .sheet__refs .ref-trans {
+      display: block;
+      margin-top: 0.4rem;
+      font-family: var(--ar-font-caps);
+      font-size: 0.6rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: #999;
+    }
+    @keyframes pulse {
+      0%, 100% { opacity: 0.4; }
+      50%      { opacity: 0.8; }
+    }
+    .sheet__refs .ref-body.loading {
+      animation: pulse 1.2s ease-in-out infinite;
+    }
+
+    /* =====================================================================
+       TOC drawer (chapter index)
+       ===================================================================== */
+    .toc {
+      position: fixed;
+      top: 0; right: 0; bottom: 0;
+      width: min(86vw, 340px);
+      background: linear-gradient(180deg, var(--ar-primary), var(--ar-base));
+      color: var(--ar-secondary-cream);
+      z-index: 101;
+      transform: translateX(100%);
+      transition: transform 0.35s var(--ar-ease);
+      display: flex;
+      flex-direction: column;
+      padding-top: var(--safe-top);
+    }
+    .toc.open { transform: translateX(0); }
+    .toc__head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 1rem 1.25rem;
+      border-bottom: 1px solid var(--ar-secondary);
+    }
+    .toc__head h3 {
+      font-family: var(--ar-font-caps);
+      font-weight: 500;
+      font-size: 0.85rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      margin: 0;
+      color: var(--ar-secondary);
+    }
+    .toc__close {
+      background: transparent;
+      border: none;
+      color: var(--ar-secondary-cream);
+      font-size: 1.6rem;
+      line-height: 1;
+      padding: 0.2rem 0.4rem;
+    }
+    .toc__list {
+      list-style: none;
+      padding: 0.5rem 0;
+      margin: 0;
+      overflow-y: auto;
+      flex: 1;
+    }
+    .toc__list a {
+      display: block;
+      padding: 0.85rem 1.25rem;
+      color: var(--ar-secondary-cream);
+      text-decoration: none;
+      border-bottom: 1px solid rgba(196, 154, 110, 0.18);
+      line-height: 1.3;
+    }
+    .toc__list a:hover,
+    .toc__list a.current {
+      background: rgba(196, 154, 110, 0.12);
+      color: #fff;
+    }
+    .toc__list .num {
+      font-family: var(--ar-font-caps);
+      font-size: 0.7rem;
+      letter-spacing: 0.2em;
+      color: var(--ar-secondary);
+      display: block;
+      margin-bottom: 0.15rem;
+    }
+    .toc__list .name {
+      font-family: var(--ar-font-display);
+      font-weight: 400;
+      font-size: 1.05rem;
+    }
+
+    /* =====================================================================
+       Signers section (collapsed by default)
+       ===================================================================== */
+    details.signers {
+      margin: 3rem 0 2rem;
+      border-top: 1px solid var(--ar-secondary);
+      border-bottom: 1px solid var(--ar-secondary);
+      padding: 1rem 0;
+    }
+    details.signers > summary {
+      list-style: none;
+      cursor: pointer;
+      font-family: var(--ar-font-caps);
+      font-weight: 600;
+      font-size: 0.85rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--ar-primary);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 0.75rem 0;
+    }
+    details.signers > summary::-webkit-details-marker { display: none; }
+    details.signers > summary::after {
+      content: "＋";
+      font-family: var(--ar-font-body);
+      font-weight: 400;
+      font-size: 1.1rem;
+      color: var(--ar-secondary);
+    }
+    details.signers[open] > summary::after { content: "−"; }
+    details.signers ul {
+      list-style: none;
+      padding: 0.5rem 0 0;
+      margin: 0;
+      display: grid;
+      gap: 0.75rem;
+    }
+    details.signers li {
+      font-size: 0.95em;
+      line-height: 1.4;
+    }
+    details.signers li strong {
+      font-weight: 700;
+      color: var(--ar-primary);
+      display: block;
+    }
+    details.signers li small {
+      color: #555;
+      font-style: italic;
+      font-size: 0.85em;
+    }
+
+    /* =====================================================================
+       Footer
+       ===================================================================== */
+    .footer {
+      background: var(--ar-footer);
+      color: var(--ar-secondary);
+      padding: 2rem 1.25rem calc(2rem + var(--safe-bottom));
+      text-align: center;
+      font-size: 0.85rem;
+      line-height: 1.6;
+    }
+    .footer a { color: var(--ar-secondary-cream); }
+    .footer__mark {
+      font-family: var(--ar-font-display);
+      font-weight: 700;
+      font-size: 1.1rem;
+      color: var(--ar-secondary-cream);
+      margin-bottom: 0.5rem;
+    }
+    .footer small {
+      display: block;
+      margin-top: 1rem;
+      color: rgba(196, 154, 110, 0.6);
+      font-size: 0.7rem;
+    }
+
+    /* =====================================================================
+       Tap to next / prev article at bottom of each card
+       ===================================================================== */
+    .article__nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 1.5rem;
+      padding-top: 1rem;
+      border-top: 1px dashed rgba(196, 154, 110, 0.5);
+      font-family: var(--ar-font-caps);
+      font-size: 0.72rem;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+    }
+    .article__nav a {
+      color: var(--ar-primary);
+      text-decoration: none;
+      padding: 0.3rem 0;
+    }
+    .article__nav a:hover { color: var(--ar-tertiary); }
+
+    /* =====================================================================
+       Desktop tweaks
+       ===================================================================== */
+    @media (min-width: 800px) {
+      .header__title { font-size: 0.95rem; }
+      .header__title small { font-size: 0.72rem; }
+      .hero { padding: 5rem 2rem 5.5rem; }
+      .doc { padding: 3rem 1.5rem 8rem; }
+      .article { padding: 2.5rem 2.5rem 1.75rem; }
+    }
+
+    /* Lock body scroll while a modal panel is open (mobile only) */
+    body.panel-open { overflow: hidden; }
+
+    /* =====================================================================
+       Desktop layout — header spans full width, sidebars sit beneath it.
+       CSS Grid: row 1 = header (full width), row 2 = TOC | main | (sheet).
+       Sidebars use position:sticky so they hug viewport top once the page
+       is scrolled past the non-sticky header.
+       ===================================================================== */
+    @media (min-width: 1024px) {
+      body {
+        display: grid;
+        grid-template-columns: 260px 1fr;
+        grid-template-rows: auto auto 1fr auto;
+        min-height: 100vh;
+        padding: 0;
+      }
+      /* When sheet is open, reserve a 3rd column for it so the main content
+         doesn't try to absorb the space or get overlapped. */
+      body.sheet-is-open { grid-template-columns: 260px 1fr 400px; }
+      body.panel-open { overflow: auto; } /* no scroll lock on desktop */
+
+      /* Header: full-width, non-sticky on desktop — scrolls with content.
+         On desktop we demote it to a quiet paper-toned utility strip so the
+         hero below can own the "masthead" moment without competition. */
+      .header-stack {
+        grid-column: 1 / -1;
+        grid-row: 1;
+        position: static;
+        z-index: 50;
+        box-shadow: none;
+        border-bottom: 1px solid rgba(196, 154, 110, 0.35);
+      }
+      .header {
+        background: var(--ar-paper);           /* parchment, not gradient */
+        color: var(--ar-primary);              /* oxblood type */
+        padding: 0.75rem 1.5rem;               /* thinner bar */
+      }
+      .header__mark {
+        border-color: var(--ar-secondary);
+      }
+      .header__mark svg { color: var(--ar-primary); }
+      .header__title {
+        color: var(--ar-primary);
+        font-size: 0.78rem;                    /* quieter than hero */
+        letter-spacing: 0.22em;
+      }
+      .header__title small {
+        color: var(--ar-secondary);
+        letter-spacing: 0.2em;
+      }
+      /* Current-article indicator is redundant when TOC is always visible */
+      .indicator { display: none !important; }
+
+      /* Each main content block slots into column 2 of rows 2 / 3 / 4 */
+      .hero   { grid-column: 2; grid-row: 2; }
+      .doc    { grid-column: 2; grid-row: 3; }
+      .footer { grid-column: 2; grid-row: 4; }
+
+      /* TOC: sticky left rail, spans all content rows */
+      .toc,
+      .toc.open {
+        grid-column: 1;
+        grid-row: 2 / -1;
+        position: sticky;
+        top: 0;
+        left: auto;
+        right: auto;
+        bottom: auto;
+        width: auto;
+        max-width: none;
+        height: 100vh;
+        align-self: start;
+        transform: none;
+        padding-top: 0;
+        box-shadow: 1px 0 24px rgba(0, 0, 0, 0.22);
+      }
+      .toc__close { display: none; }
+      .toc__head { padding-left: 1.5rem; }
+
+      /* Hide the mobile "Articles" button — TOC is always visible */
+      .header__toc { display: none; }
+
+      /* Sheet: right rail — placed in grid col 3 / rows 2..end and sticky
+         to viewport top. This makes it sit BELOW the header at page top
+         (symmetrical with the TOC on the left) and hug viewport top once
+         the user scrolls past the non-sticky header. */
+      .sheet {
+        grid-column: 3;
+        grid-row: 2 / -1;
+        position: sticky;
+        top: 0;
+        left: auto;
+        right: auto;
+        bottom: auto;
+        align-self: start;
+        width: 400px;
+        max-width: 400px;
+        height: 100vh;
+        max-height: 100vh;
+        transform: none;            /* override mobile translateY */
+        transition: none;           /* no slide animation on desktop */
+        border-radius: 0;
+        border-top: none;
+        border-left: 1px solid var(--ar-secondary);
+        box-shadow: -4px 0 30px rgba(0, 0, 0, 0.15);
+        padding-bottom: 1rem;
+        z-index: 40;
+      }
+      .sheet.open { transform: none; }
+      .sheet__handle { display: none; }
+      .sheet__close { top: 1rem; right: 1rem; }
+
+      /* Hide the sheet entirely when no footnote is open — the grid
+         collapses back to 2 columns, giving the reading area full width. */
+      body:not(.sheet-is-open) .sheet { display: none; }
+
+      /* Give the reading column more breathing room on desktop and cut the
+         big gutter left over from the mobile-sized max-width. */
+      .doc {
+        max-width: 56rem;  /* ~896px — wider reading column */
+        padding: 3rem 2rem 6rem;
+      }
+
+      /* Scrim never appears on desktop */
+      .sheet-scrim { display: none !important; }
+
+      .sheet__body { padding: 1rem 1.25rem 1.25rem; }
+    }
+
+    @media (min-width: 1280px) {
+      body { grid-template-columns: 280px 1fr; }
+      body.sheet-is-open { grid-template-columns: 280px 1fr 420px; }
+      .sheet { width: 420px; }
+    }
+
+    /* Reduced motion */
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { transition: none !important; animation: none !important; }
+      html { scroll-behavior: auto; }
+    }
+
+    /* =====================================================================
+       App-shell match — abolitionist.ljs.app
+       Recolors the standalone reader's dark "broadside" chrome to the main
+       app's light cream-sidebar shell. Appended so source order overrides
+       the reader styling above. The reader's responsive scaffolding (TOC
+       left-rail / drawer + scripture right-rail / sheet) already maps to the
+       app's "sidebar | content | detail" layout — so this is a recolor plus
+       the injected cross-app nav, not a layout rewrite. Surfaces go light;
+       the engraved article plates flatten to hairline cards.
+       ===================================================================== */
+
+    /* Page surface → white workspace like the app */
+    body {
+      background: var(--ar-paper-clean);
+      background-image: none;
+    }
+
+    /* Top bar → light strip with a hairline rule (was oxblood→black) */
+    .header-stack { box-shadow: none; border-bottom: 1px solid var(--ar-secondary); }
+    .header {
+      background: var(--ar-paper-clean);
+      color: var(--ar-primary);
+      padding: 0.55rem 0.9rem;
+      gap: 0.6rem;
+    }
+    .header__toc {
+      display: inline-grid;
+      place-items: center;
+      width: 38px; height: 38px;
+      padding: 0;
+      border: none;
+      background: transparent;
+      color: var(--ar-primary);
+      border-radius: var(--ar-radius-btn);
+    }
+    .header__toc:hover { background: var(--ar-blush); }
+    .header__title {
+      font-family: var(--ar-font-display);
+      font-weight: 700;
+      font-size: 1rem;
+      letter-spacing: 0;
+      text-transform: none;
+      color: var(--ar-primary);
+    }
+    .indicator {
+      background: var(--ar-secondary-cream);
+      color: var(--ar-primary);
+      border-top-color: var(--ar-secondary);
+    }
+    .indicator__title { color: var(--ar-primary); }
+
+    /* Hero → light masthead, oxblood title (was dark broadside) */
+    .hero {
+      background: var(--ar-paper-clean);
+      color: var(--ar-primary);
+    }
+    .hero__title { color: var(--ar-primary); text-shadow: none; }
+
+    /* ---- Left rail / drawer → the app's cream sidebar ---------------- */
+    .toc {
+      background: var(--ar-secondary-cream);
+      color: var(--ar-primary);
+      border-right: 1px solid var(--ar-secondary);
+      display: flex;
+      flex-direction: column;
+    }
+    .toc__head {
+      border-bottom: none;
+      padding: 0.85rem 1rem 0.4rem;
+    }
+    .side-brand {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      text-decoration: none;
+      color: var(--ar-primary);
+      font-family: var(--ar-font-display);
+      font-weight: 700;
+      font-size: 1.05rem;
+      flex: 1;
+      min-width: 0;
+    }
+    .side-brand img { border-radius: 4px; flex: none; }
+    .toc__close { color: var(--ar-primary); }
+
+    .side-cta {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+      margin: 0.2rem 1rem 0.6rem;
+      padding: 0.55rem 0.8rem;
+      background: var(--ar-primary);
+      color: var(--ar-blush);
+      border-radius: var(--ar-radius-btn);
+      text-decoration: none;
+      font-family: var(--ar-font-body);
+      font-size: 1rem;
+    }
+    .side-cta:hover { background: var(--ar-primary-dark); color: var(--ar-blush); }
+
+    .side-nav { display: flex; flex-direction: column; padding: 0 0.5rem 0.4rem; }
+    .side-nav a {
+      padding: 0.42rem 0.6rem;
+      color: var(--ar-primary);
+      text-decoration: none;
+      font-size: 0.95rem;
+      border-radius: var(--ar-radius-btn);
+      line-height: 1.35;
+    }
+    .side-nav a:hover { background: var(--ar-blush); }
+    .side-nav a.current {
+      background: var(--ar-blush);
+      box-shadow: inset 2px 0 0 var(--ar-tertiary);
+    }
+
+    .toc__listlabel {
+      font-family: var(--ar-font-caps);
+      font-size: 0.68rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--ar-secondary);
+      padding: 0.5rem 1.25rem 0.3rem;
+      border-top: 1px solid var(--ar-secondary);
+      margin-top: 0.2rem;
+    }
+    .toc__list { flex: 0 1 auto; padding: 0; }
+    .toc__list a {
+      padding: 0.5rem 1.25rem;
+      color: var(--ar-primary);
+      border-bottom: none;
+    }
+    .toc__list a:hover,
+    .toc__list a.current { background: var(--ar-blush); color: var(--ar-primary); }
+    .toc__list .num { color: var(--ar-secondary); }
+    .toc__list .name { color: var(--ar-primary); }
+
+    .side-foot {
+      margin-top: auto;
+      border-top: 1px solid var(--ar-secondary);
+      padding: 1rem 1.25rem;
+      font-size: 0.8rem;
+      color: var(--ar-secondary);
+      line-height: 1.6;
+    }
+    .side-foot p { margin: 0; }
+    .side-foot a { color: var(--ar-tertiary); text-decoration: none; }
+    .side-foot a:hover { text-decoration: underline; }
+    .side-foot-links { margin-top: 0.6rem; display: flex; gap: 0.4rem; color: var(--ar-secondary); }
+    .side-foot-links a { color: var(--ar-secondary); }
+
+    /* Article plates → flat hairline cards (drop the engraved ring + shadow) */
+    .article {
+      box-shadow: none;
+      border: 1px solid var(--ar-secondary-cream);
+      margin: 0 0 1.75rem;
+    }
+
+    /* Mobile/tablet drawer → slide in from the LEFT like the main app
+       (the standalone reader anchored it right). Scoped below the desktop
+       grid breakpoint so the permanent left rail at ≥1024px is untouched. */
+    @media (max-width: 1023px) {
+      .toc {
+        left: 0;
+        right: auto;
+        transform: translateX(-100%);
+        border-right: 1px solid var(--ar-secondary);
+        border-left: none;
+      }
+      .toc.open { transform: translateX(0); }
+    }
+
+    @media (min-width: 1024px) {
+      /* Hamburger is redundant once the sidebar is a permanent rail */
+      .header__toc { display: none; }
+      /* Quiet the desktop header strip to match the app's thin top bar */
+      .header { background: var(--ar-paper-clean); border-bottom: none; }
+      .toc__close { display: none; }
+    }
+
+    /* =====================================================================
+       In-shell reconciliation — the reader renders inside AppShell now, not
+       as its own full-page grid. Undo the desktop body-grid and the desktop
+       scripture "right rail" so content flows in the shell's main column and
+       the verse panel is a bottom sheet at every width.
+       ===================================================================== */
+    @media (min-width: 1024px) {
+      body { display: block; }
+      .sheet {
+        position: fixed;
+        left: 0; right: 0; top: auto; bottom: 0;
+        grid-column: auto; grid-row: auto;
+        width: auto; max-width: none; height: auto; max-height: 75vh;
+        transform: translateY(100%);
+        transition: transform 0.35s var(--ar-ease);
+        border-radius: 18px 18px 0 0;
+        border-left: none;
+        border-top: 3px solid var(--ar-secondary);
+      }
+      .sheet.open { transform: translateY(0); }
+      .sheet__handle { display: block; }
+      .sheet-scrim { display: block !important; }
+      body:not(.sheet-is-open) .sheet { display: flex; }
+    }
+
+    /* Article TOC list, now living in the shared cream sidebar. */
+    .norman-toc { list-style: none; margin: 0; padding: 0; }
+    .norman-toc li { margin: 0; }
+    .norman-toc a {
+      display: block;
+      padding: 0.4rem 0.6rem;
+      color: var(--ar-primary);
+      text-decoration: none;
+      border-radius: var(--ar-radius-btn);
+      line-height: 1.25;
+    }
+    .norman-toc a:hover { background: var(--ar-blush); }
+    .norman-toc a.current { background: var(--ar-blush); box-shadow: inset 2px 0 0 var(--ar-tertiary); }
+    .norman-toc .num { display: block; font-family: var(--ar-font-caps); font-size: 0.6rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--ar-secondary); }
+    .norman-toc .name { font-family: var(--ar-font-display); font-size: 0.92rem; }

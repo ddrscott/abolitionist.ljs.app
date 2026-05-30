@@ -1,5 +1,5 @@
 ---
-import SiteHeader from '@/components/SiteHeader.astro';
+import AppShell from '@/components/AppShell.astro';
 import { BingoBoard } from '@/components/BingoBoard';
 import '@/styles/bingo.css';
 ---
@@ -33,10 +33,11 @@ import '@/styles/bingo.css';
       data-api="https://plausible.ljs.app/api/event"
       src="https://plausible.ljs.app/js/script.js"></script>
   </head>
-  <body class="app">
-    <header class="topbar"><SiteHeader showSearch={false} /></header>
-    <main class="bingo-main">
-      <BingoBoard client:load />
-    </main>
+  <body>
+    <AppShell barTitle="Abolitionist Bingo">
+      <main class="bingo-main">
+        <BingoBoard client:load />
+      </main>
+    </AppShell>
   </body>
 </html>

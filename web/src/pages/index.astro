@@ -1,5 +1,7 @@
 ---
+import AppShell from '@/components/AppShell.astro';
 import { ChatBox } from '@/components/ChatBox';
+import { RecentChats } from '@/components/RecentChats';
 import '@/styles/home.css';
 ---
 
@@ -44,8 +46,11 @@ import '@/styles/home.css';
         (client-rendered) sidebar, claude.ai-style. */}
     <h1 class="sr-only">Ask the Abolitionist</h1>
 
-    {/* The full-height chat application: collapsible sidebar (brand, nav,
-        chat history) + conversation. */}
-    <ChatBox client:load />
+    {/* Shared app shell (sidebar + nav) wraps the conversation. The chat's
+        recent-chats list is its own island in the sidebar slot. */}
+    <AppShell>
+      <RecentChats client:load slot="sidebar" />
+      <ChatBox client:load />
+    </AppShell>
   </body>
 </html>

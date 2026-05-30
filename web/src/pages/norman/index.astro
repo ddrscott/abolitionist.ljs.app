@@ -1,0 +1,609 @@
+---
+import AppShell from '@/components/AppShell.astro';
+import '@/styles/norman.css';
+---
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="color-scheme" content="only light" />
+  <meta name="theme-color" content="#430607" />
+  <meta name="description" content="A mobile-friendly reading of The Norman Statement on the Abolition of Abortion, with tappable inline scripture passages. Published by Abolitionists Rising." />
+  <title>The Norman Statement · Ask the Abolitionist</title>
+
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://abolitionist.ljs.app/norman/" />
+  <meta property="og:site_name" content="Ask the Abolitionist" />
+  <meta property="og:title" content="The Norman Statement · On the Abolition of Abortion" />
+  <meta property="og:description" content="The Norman Statement — eleven articles — with tappable inline scripture passages." />
+  <meta property="og:image" content="https://abolitionist.ljs.app/icon-full.png" />
+  <meta name="twitter:card" content="summary" />
+  <meta name="twitter:title" content="The Norman Statement · On the Abolition of Abortion" />
+  <meta name="twitter:description" content="The Norman Statement — eleven articles — with tappable inline scripture passages." />
+
+  <link rel="icon" href="/icon-full.png" type="image/png" />
+  <link rel="apple-touch-icon" href="/icon-full.png" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@400;700;900&family=EB+Garamond:ital,wght@0,400;0,500;0,700;1,400&family=Oswald:wght@400;500;600&family=IM+Fell+English+SC&display=swap" rel="stylesheet" />
+
+  <script defer data-domain="abolitionist.ljs.app" data-api="https://plausible.ljs.app/api/event" src="https://plausible.ljs.app/js/script.js"></script>
+</head>
+<body>
+  <AppShell barTitle="The Norman Statement">
+    <Fragment slot="sidebar">
+      <div class="app-sidebar__label">In this statement</div>
+      <ul id="toc-list" class="norman-toc">
+        <li><a href="#preamble-title" data-shell-close><span class="num">§</span><span class="name">Preamble</span></a></li>
+        <li><a href="#article-1" data-shell-close><span class="num">Article I</span><span class="name">Gospel-Centered</span></a></li>
+        <li><a href="#article-2" data-shell-close><span class="num">Article II</span><span class="name">Aligned Providentially</span></a></li>
+        <li><a href="#article-3" data-shell-close><span class="num">Article III</span><span class="name">Through the Church</span></a></li>
+        <li><a href="#article-4" data-shell-close><span class="num">Article IV</span><span class="name">Established Biblically</span></a></li>
+        <li><a href="#article-5" data-shell-close><span class="num">Article V</span><span class="name">Sought Immediately Without Compromise</span></a></li>
+        <li><a href="#article-6" data-shell-close><span class="num">Article VI</span><span class="name">National Repentance</span></a></li>
+        <li><a href="#article-7" data-shell-close><span class="num">Article VII</span><span class="name">Equal Protection / Criminalization</span></a></li>
+        <li><a href="#article-8" data-shell-close><span class="num">Article VIII</span><span class="name">Higher Law &amp; Defying Tyrants</span></a></li>
+        <li><a href="#article-9" data-shell-close><span class="num">Article IX</span><span class="name">Identification with the Movement</span></a></li>
+        <li><a href="#article-10" data-shell-close><span class="num">Article X</span><span class="name">The Great Commission</span></a></li>
+        <li><a href="#article-11" data-shell-close><span class="num">Article XI</span><span class="name">The Gospel</span></a></li>
+        <li><a href="#signers" data-shell-close><span class="num">§</span><span class="name">Drafters &amp; Signers</span></a></li>
+      </ul>
+    </Fragment>
+
+  <!-- Reading progress -->
+  <div class="progress" aria-hidden="true"><div class="progress__bar" id="progress"></div></div>
+
+  <!-- Hero -->
+  <section class="hero" aria-labelledby="hero-title">
+    <div class="hero__eyebrow">On the Abolition of Abortion</div>
+    <h1 class="hero__title" id="hero-title">The Norman Statement</h1>
+    <p class="hero__subtitle">A Declaration · Eleven Articles</p>
+    <svg class="hero__flourish" viewBox="0 0 60 10" aria-hidden="true">
+      <path d="M0 5 L25 5 M35 5 L60 5 M30 1 L30 9 M27 5 L33 5" stroke="currentColor" stroke-width="0.6" fill="none"/>
+    </svg>
+  </section>
+
+  <!-- Document -->
+  <main class="doc">
+
+    <aside class="source" aria-label="Source attribution">
+      <span class="source__label">Source</span>
+      The full text of <cite>The Norman Statement on the Abolition of Abortion</cite> is published by <strong>Abolitionists Rising</strong> at <a href="https://abolitionistsrising.com/norman-statement/" target="_blank" rel="noopener">abolitionistsrising.com/norman-statement</a>. The original publication is authoritative.
+    </aside>
+
+    <section class="preamble" aria-labelledby="preamble-title">
+      <div class="article__number" id="preamble-title">Preamble</div>
+      <p>With the Abolitionist Movement's rapid growth in recent years, it has become necessary to succinctly restate and reestablish the foundational principles. The Norman Statement on the Abolition of Abortion is a summary of the theological and strategic distinctives of the Abolitionist Movement.</p>
+      <p class="preamble__callout">As abolitionists of abortion, we affirm and deny the following propositions:</p>
+    </section>
+
+    <!-- ARTICLE I ==================================================== -->
+    <article class="article" id="article-1">
+      <span class="article__number">Article I</span>
+      <h2 class="article__title">Gospel-Centered</h2>
+      <hr class="article__rule">
+      <div class="article__section">
+        <p><span class="article__label article__label--affirm">We Affirm</span>that abolitionists are ambassadors of Christ's kingdom and ministers of reconciliation.<button class="ref" data-refs="2 Corinthians 5:16-21">1</button> We affirm that the only answer to sin is the gospel of Jesus Christ,<button class="ref" data-refs="Acts 4:12|1 Timothy 2:5-6">2</button> that abortion is the sin of child sacrifice,<button class="ref" data-refs="Luke 1:39-44|Psalm 139:13-16|Jeremiah 1:5|Exodus 21:22-25">3</button> and that the darkness of child sacrifice can only be meaningfully pushed back by the light of the gospel.<button class="ref" data-refs="2 Corinthians 10:4-6|Matthew 7:24-27|Romans 1:18-32">4</button> The reason the Son of God appeared was to destroy all works of the devil, and we strive to follow Christ, who leads the Abolitionist Movement, in so doing.<button class="ref" data-refs="1 John 3:8|Matthew 16:24">5</button> We affirm that abolishing abortion, while not the content of the gospel (see Article XI), is an implication of the gospel, thus, a Great Commission issue, wherein Christians are charged to teach people to obey all that Christ has commanded<button class="ref" data-refs="Matthew 28:16-20">6</button> (See Article X).</p>
+      </div>
+      <div class="article__section">
+        <p><span class="article__label article__label--deny">We Deny</span>that anti-abortion activism detached from the gospel and a Christian worldview is sufficient to address abortion, because abortion is, fundamentally, sin resulting from suppression of the truth.<button class="ref" data-refs="Romans 1:18-32">7</button> We deny that activism centered on a false gospel is abolitionist in nature.<button class="ref" data-refs="Galatians 1:6-9">8</button></p>
+      </div>
+      <nav class="article__nav" aria-label="Article navigation">
+        <span></span>
+        <a href="#article-2">Article II →</a>
+      </nav>
+    </article>
+
+    <!-- ARTICLE II =================================================== -->
+    <article class="article" id="article-2">
+      <span class="article__number">Article II</span>
+      <h2 class="article__title">Aligned Providentially</h2>
+      <hr class="article__rule">
+      <div class="article__section">
+        <p><span class="article__label article__label--affirm">We Affirm</span>that obedience to God is both the highest good and wisest action at any given time.<button class="ref" data-refs="John 14:15|Psalm 20:7|2 Chronicles 14:9-13|Daniel 2:21|Proverbs 21:1">1</button> We affirm that the duty to obey God belongs to us and that the results of our obedience belong to Him.<button class="ref" data-refs="Daniel 3:16-18">2</button> We affirm that while political or cultural expertise can be helpful tools, they must be utilized in subjection to God's Word.<button class="ref" data-refs="1 Corinthians 1:27|Matthew 7:24-27">3</button> We affirm that God is the sovereign Creator and Sustainer of all things, and that obeying Him is always the most wise and truly pragmatic course of action.<button class="ref" data-refs="Colossians 1:15-20|Psalm 20:7">4</button></p>
+      </div>
+      <div class="article__section">
+        <p><span class="article__label article__label--deny">We Deny</span>that worldly-wise pragmatism is faithful to Scripture, and that it can achieve real, lasting social and political change. We deny that public polling or the political winds should dictate what Christians say and do in the political sphere.<button class="ref" data-refs="Proverbs 14:12|1 Corinthians 1:27|Isaiah 30:1-5">5</button></p>
+      </div>
+      <nav class="article__nav"><a href="#article-1">← Article I</a><a href="#article-3">Article III →</a></nav>
+    </article>
+
+    <!-- ARTICLE III ================================================== -->
+    <article class="article" id="article-3">
+      <span class="article__number">Article III</span>
+      <h2 class="article__title">Through the Church</h2>
+      <hr class="article__rule">
+      <div class="article__section">
+        <p><span class="article__label article__label--affirm">We Affirm</span>the work of abolition is to be led by the body of Christ: the Church.<button class="ref" data-refs="Matthew 28:16-20">1</button> We affirm that the gospel has been entrusted to the universal Church of Jesus Christ which is made up of individual believers and expressed in local churches according to the Word of God.<button class="ref" data-refs="1 Corinthians 12:27|1 Timothy 3:1-12|Acts 6:1-15|Acts 14:23">2</button> We affirm that only those to whom the gospel has been entrusted can truly and consistently bring the gospel into conflict with the culture of death.<button class="ref" data-refs="Matthew 12:30|Matthew 28:16-20">3</button> We affirm that the modern Church has been largely negligent of its duty to love its preborn neighbors and has largely lost its saltiness.<button class="ref" data-refs="Matthew 5:13-16">4</button> We affirm that abolition is a work of the people of God who rise up and do exploits in His name.<button class="ref" data-refs="Daniel 11:32">5</button> We affirm that it is an obligation of every local church to oppose the abortion holocaust in word and deed.<button class="ref" data-refs="Proverbs 24:11-12|Luke 10:25-37|James 1:22|James 4:17">6</button></p>
+      </div>
+      <div class="article__section">
+        <p><span class="article__label article__label--deny">We Deny</span>that any political party, parachurch ministry, or abolitionist organization should be the primary driving force behind the Abolitionist Movement.<button class="ref" data-refs="Matthew 28:16-20|2 Corinthians 6:14">7</button> We deny that God approves of any church that remains silent and refuses to act in the midst of a holocaust.<button class="ref" data-refs="Isaiah 1:10-17|Amos 5:21-24|Hosea 4:1-6|Luke 11:42">8</button></p>
+      </div>
+      <nav class="article__nav"><a href="#article-2">← Article II</a><a href="#article-4">Article IV →</a></nav>
+    </article>
+
+    <!-- ARTICLE IV =================================================== -->
+    <article class="article" id="article-4">
+      <span class="article__number">Article IV</span>
+      <h2 class="article__title">Established Biblically</h2>
+      <hr class="article__rule">
+      <div class="article__section">
+        <p><span class="article__label article__label--affirm">We Affirm</span>that the Bible is the authoritative, inerrant, infallible, clear, and all-sufficient Word of God, and is necessary to govern everything we think, say, and do as Christians, including the way we fight abortion.<button class="ref" data-refs="2 Timothy 3:16-17|Acts 17:11|Psalm 12:6|Psalm 119:128|Isaiah 8:20|2 Corinthians 10:3-5|Genesis 3:1">1</button> We affirm that if our Bibles are put aside, our work to push back darkness is at an end as our weapons are forfeit and our foundation is removed.<button class="ref" data-refs="2 Corinthians 10:4|Ephesians 6:12">2</button> We affirm that Christ is the King of kings,<button class="ref" data-refs="1 Timothy 6:15|Revelation 1:5|Deuteronomy 10:17">3</button> that civil magistrates are God's deacons,<button class="ref" data-refs="Romans 13:1-4">4</button> and that God's Word instructs civil magistrates how they must use their authority.<button class="ref" data-refs="Psalm 2:10-12|Amos 5:15|Jeremiah 22:3|Deuteronomy 1:16-17">5</button> We affirm that all laws are rooted in a standard of morality and that all laws should reflect the moral law of God as summarized in the Ten Commandments.<button class="ref" data-refs="Luke 11:23|Colossians 2:3|Proverbs 9:10|Psalm 19:7|Judges 21:25">6</button> We affirm compromising God's holy standard of justice is an attempt to usurp God's sovereignty as Creator, promotes God-hating partiality, and, ultimately, is an assault on God's image and glory, and challenges God's lordship over the heart and conscience.<button class="ref" data-refs="Romans 2:14-15">7</button></p>
+      </div>
+      <div class="article__section">
+        <p><span class="article__label article__label--deny">We Deny</span>that politics is a neutral sphere where the Word of God is not binding.<button class="ref" data-refs="Psalm 2:10-12|Romans 13:1-4|John 19:11">8</button> We deny that secular argumentation alone is sufficient to address the sin of abortion because secular reasoning cannot provide a justification for objective truth or human rights.<button class="ref" data-refs="Proverbs 1:7|Colossians 2:3">9</button></p>
+      </div>
+      <nav class="article__nav"><a href="#article-3">← Article III</a><a href="#article-5">Article V →</a></nav>
+    </article>
+
+    <!-- ARTICLE V ==================================================== -->
+    <article class="article" id="article-5">
+      <span class="article__number">Article V</span>
+      <h2 class="article__title">Sought Immediately Without Compromise</h2>
+      <hr class="article__rule">
+      <div class="article__section">
+        <p><span class="article__label article__label--affirm">We Affirm</span>that the only appropriate demand from the Church of Jesus Christ regarding the abortion holocaust is for repentance.<button class="ref" data-refs="Isaiah 1|Exodus 10:26|Jeremiah 35:15">1</button> We affirm that abolishing abortion represents repentance, and that an incremental bill does not.<button class="ref" data-refs="1 Samuel 15:1-11|2 Chronicles 14:1-5|2 Kings 23:1-5|Hosea 7:16">2</button> We affirm that incremental legislation which regulates and thereby allows abortion is an iniquitous decree.<button class="ref" data-refs="Isaiah 10:1-2">3</button> We affirm that pro-life legislation is often used as a substitute that distracts Christians from the call for abolition and allows pro-life civil magistrates to be celebrated for doing less than they are commanded by God in Scripture. We affirm that a bold, prophetic call for the total and immediate abolition of abortion is both Biblically faithful and powerful to shift culture and politics. We affirm that to compromise with abortion is to forfeit the objective standard by which the pro-abortion position can be adequately combatted, which undercuts the anti-abortion argument in the courts of law and public opinion. We affirm that incrementalism in theory is perpetuity in practice.</p>
+      </div>
+      <div class="article__section">
+        <p><span class="article__label article__label--deny">We Deny</span>that pro-life incrementalism is either faithful to Christ or effective as a means of abolishing abortion.<button class="ref" data-refs="2 Corinthians 10:5|Isaiah 30:1">4</button> We deny that our demand for immediate abolition means that the goal will necessarily be achieved immediately because the work of bringing about national repentance and abolition usually takes time and is not guaranteed for any nation.</p>
+      </div>
+      <nav class="article__nav"><a href="#article-4">← Article IV</a><a href="#article-6">Article VI →</a></nav>
+    </article>
+
+    <!-- ARTICLE VI =================================================== -->
+    <article class="article" id="article-6">
+      <span class="article__number">Article VI</span>
+      <h2 class="article__title">National Repentance</h2>
+      <hr class="article__rule">
+      <div class="article__section">
+        <p><span class="article__label article__label--affirm">We Affirm</span>that the United States is under the judgment of God, as evidenced by, many having been clearly given over to a darkened mind that thinks child sacrifice is good, among other expressions of preposterous depravity.<button class="ref" data-refs="Romans 1:18-32">1</button> We affirm that the nation must repent, and that the abolition of abortion is a necessary component of national repentance because a nation cannot repent while continuing to sanction child sacrifice.<button class="ref" data-refs="Isaiah 1|2 Kings 17:13|Jonah 3|2 Chronicles 7:12-14|Matthew 3:8|Proverbs 14:34|Proverbs 28:13">2</button> We affirm that national repentance would include, but not be limited to individual and corporate confession and forsaking of sin, turning to God through prayers for mercy, fasting, solemn assemblies, and bearing fruit in keeping with repentance through the establishment of justice for preborn children.<button class="ref" data-refs="Daniel 9:1-18|Ezra 9|Ezra 10|Jonah 3|2 Chronicles 7:14">3</button> We affirm that individual repentance includes ceasing to tolerate the sins of abortion apathy and compromise within one's sphere of influence or organization.<button class="ref" data-refs="Galatians 5:9|Amos 3:3">4</button></p>
+      </div>
+      <div class="article__section">
+        <p><span class="article__label article__label--deny">We Deny</span>that the United States has any special status that would exempt us from God's judgment.<button class="ref" data-refs="Leviticus 18:20-25">5</button> We deny that there is any effective substitute for national repentance that would avert national judgment and ruin.<button class="ref" data-refs="Isaiah 1|Romans 1:18-32|Ephesians 4:18">6</button></p>
+      </div>
+      <nav class="article__nav"><a href="#article-5">← Article V</a><a href="#article-7">Article VII →</a></nav>
+    </article>
+
+    <!-- ARTICLE VII ================================================== -->
+    <article class="article" id="article-7">
+      <span class="article__number">Article VII</span>
+      <h2 class="article__title">Equal Protection / Criminalization</h2>
+      <hr class="article__rule">
+      <div class="article__section">
+        <p><span class="article__label article__label--affirm">We Affirm</span>that abortion is murder and must be criminalized as such, that preborn children are image-bearers who deserve the exact same legal protection afforded to everyone else,<button class="ref" data-refs="Exodus 21:22-25|Proverbs 20:10|James 2:8-9">1</button> that scripture's repeated prohibitions of partiality<button class="ref" data-refs="Deuteronomy 1:16-17|Deuteronomy 16:18-20|Leviticus 19:15|Exodus 23:2-3">2</button> prohibit the legal classification of abortion as anything other than homicide, and that the equal protection clause of the 14th amendment of the U.S. Constitution prohibits states from classifying abortion as anything other than homicide. We affirm that scripture often places special emphasis on ensuring justice for the fatherless, which includes preborn children.<button class="ref" data-refs="Deuteronomy 24:17|Exodus 22:22-24|Jeremiah 22:3|Deuteronomy 27:19|Jeremiah 7:5-7">3</button> We affirm that there are varying circumstances in each instance of abortion that should be taken into account by prosecutors, judges, and juries on a case-by-case basis.<button class="ref" data-refs="Exodus 21:12-14|Exodus 21:22-25|Exodus 22:2-3">4</button> We affirm that anyone who knowingly and willfully takes part in the murder of a preborn child is guilty and should be subject to prosecution.<button class="ref" data-refs="Ecclesiastes 8:11|Proverbs 18:5|Genesis 9:6">5</button> We affirm both that there is forgiveness for the sin of murder<button class="ref" data-refs="Psalm 103:12|John 3:16|Romans 5:8|Romans 8:1|1 Corinthians 6:11">6</button> and that justice for victims must be established.<button class="ref" data-refs="Genesis 9:6|Acts 25:11">7</button></p>
+      </div>
+      <div class="article__section">
+        <p><span class="article__label article__label--deny">We Deny</span>that the mother of the preborn child should be given blanket statutory immunity from prosecution in the killing of her child because this partiality is unjust and enables a self-managed abortion industry.<button class="ref" data-refs="Ecclesiastes 8:11|Proverbs 18:5|Genesis 9:6">8</button></p>
+      </div>
+      <nav class="article__nav"><a href="#article-6">← Article VI</a><a href="#article-8">Article VIII →</a></nav>
+    </article>
+
+    <!-- ARTICLE VIII ================================================= -->
+    <article class="article" id="article-8">
+      <span class="article__number">Article VIII</span>
+      <h2 class="article__title">Higher Law &amp; Defying Tyrants</h2>
+      <hr class="article__rule">
+      <div class="article__section">
+        <p><span class="article__label article__label--affirm">We Affirm</span>that Christians are ordinarily commanded to obey civil authorities,<button class="ref" data-refs="1 Peter 2:13-17|Romans 13:1-2|1 Timothy 2:2">1</button> but also that all civil authorities must obey God who is their authority.<button class="ref" data-refs="Romans 13:1|Romans 13:4|John 19:11">2</button> We affirm that when a citizen must choose between obeying civil authorities or obeying God, he must obey the higher Law of God.<button class="ref" data-refs="Exodus 1:15-22|Daniel 3|Acts 4:19-20|Acts 5:29">3</button> We affirm that whenever it is necessary for a lesser magistrate to defy a higher magistrate in order to abolish abortion, the lesser magistrate should do so.<button class="ref" data-refs="Daniel 6|Matthew 2:1-11">4</button> We affirm that every state and federal governing official who complied with <em>Roe v. Wade</em> between 1973-2022 sinned in so doing. We affirm that compliance with any future pro-abortion ruling, order, or law of the federal government would be a sin worthy of church discipline.<button class="ref" data-refs="Matthew 18:15-17|Matthew 27:24|James 4:17">5</button> We affirm that the Church has not been given the sword but a prophetic voice with which they must, among other things, exhort the magistrate to establish justice and not bear the sword in vain.<button class="ref" data-refs="Ephesians 6:10-17|Hebrews 4:12|Matthew 28:16-20">6</button></p>
+      </div>
+      <div class="article__section">
+        <p><span class="article__label article__label--deny">We Deny</span>that Scripture commands unlimited submission to civil authority.<button class="ref" data-refs="Exodus 1:15-22|Daniel 3|Acts 4:19-20|Acts 5:29|Daniel 6|Matthew 2:1-11">7</button> We deny that civil authorities possess any more authority than that which has been delegated to them by God.<button class="ref" data-refs="Romans 13:1|Romans 13:4|John 19:11">8</button></p>
+      </div>
+      <nav class="article__nav"><a href="#article-7">← Article VII</a><a href="#article-9">Article IX →</a></nav>
+    </article>
+
+    <!-- ARTICLE IX =================================================== -->
+    <article class="article" id="article-9">
+      <span class="article__number">Article IX</span>
+      <h2 class="article__title">Identification with the Abolitionist Movement</h2>
+      <hr class="article__rule">
+      <div class="article__section">
+        <p><span class="article__label article__label--affirm">We Affirm</span>that the mainstream Pro-Life Movement has been an obstacle to the abolition of abortion in many states. We affirm that the Pro-Life Movement is so adrift in secularism and compromise that it is strategically necessary for well-meaning pro-life Christians to cease identifying with it and instead identify with the Abolitionist Movement. We affirm that careful linguistic differentiation between abolitionist and pro-life ideas, organizations, bills, and candidates is necessary to the existence of the Abolitionist Movement as a separate entity from the compromised Pro-Life Movement and helpful to the success of abolitionist initiatives and efforts. We affirm that blurring the line between abolitionism and pro-lifeism blurs the line between sound and false doctrine and hinders necessary repentance in the culture and in the Pro-Life Movement.</p>
+      </div>
+      <div class="article__section">
+        <p><span class="article__label article__label--deny">We Deny</span>that this linguistic differentiation has anything to do with tribalism or branding for any particular organization. We deny that every pro-life individual is in need of repentance for abortion apathy or compromise, or that anyone needs to repent merely of identifying as "pro-life."</p>
+      </div>
+      <nav class="article__nav"><a href="#article-8">← Article VIII</a><a href="#article-10">Article X →</a></nav>
+    </article>
+
+    <!-- ARTICLE X ==================================================== -->
+    <article class="article" id="article-10">
+      <span class="article__number">Article X</span>
+      <h2 class="article__title">The Great Commission</h2>
+      <hr class="article__rule">
+      <div class="article__section">
+        <p><span class="article__label article__label--affirm">We Affirm</span>that Christ's commissioning of His Church to make disciples of all nations, baptizing them, and teaching them to obey all that He has commanded includes civil authorities who are to be called to repentance, faith, and obedience to Christ.<button class="ref" data-refs="Matthew 28:16-20|Philippians 2:9-11|Psalm 2:10-12">1</button> We affirm that the Church is to instruct civil authorities regarding their identity and duties as rulers before the throne of Christ.<button class="ref" data-refs="Luke 18:1-8">2</button> We affirm that the abolition of abortion is a Great Commission issue.</p>
+      </div>
+      <div class="article__section">
+        <p><span class="article__label article__label--deny">We Deny</span>that there is any sphere of life in which the command to "teach them to obey all that I have commanded" does not apply, including politics and government.<button class="ref" data-refs="1 Corinthians 10:31|2 Corinthians 10:5|Matthew 28:20">3</button></p>
+      </div>
+      <nav class="article__nav"><a href="#article-9">← Article IX</a><a href="#article-11">Article XI →</a></nav>
+    </article>
+
+    <!-- ARTICLE XI =================================================== -->
+    <article class="article" id="article-11">
+      <span class="article__number">Article XI</span>
+      <h2 class="article__title">The Gospel</h2>
+      <hr class="article__rule">
+      <div class="article__section">
+        <p><span class="article__label article__label--affirm">We Affirm</span>that the gospel is the royal announcement to the world about God acting in the person and work of Jesus Christ through the power of the Holy Spirit to abolish sin and death<button class="ref" data-refs="Romans 5:8-19|2 Timothy 1:10|John 3:16|Hebrews 9:25-26">1</button> and reconcile sinners and the world to Himself<button class="ref" data-refs="Colossians 1:19-20">2</button> through His sinless life, substitutionary death, resurrection, ascension, reign, and future return<button class="ref" data-refs="1 Peter 2:22|Hebrews 4:15|1 John 2:2|Luke 24:1-12|Luke 24:50-53|Ephesians 1:20-23|John 14:1-3">3</button> just as God graciously planned from eternity,<button class="ref" data-refs="Ephesians 1:3-6">4</button> promised throughout Scripture,<button class="ref" data-refs="Genesis 3:15|Isaiah 53">5</button> and achieves within history. We affirm that salvation is by grace alone, through faith alone, in Christ alone, according to Scripture alone, and to the glory of God alone.<button class="ref" data-refs="Ephesians 2:1-8|2 Timothy 3:16-17|Isaiah 43:6-7">6</button> We affirm that all sinners are commanded to repent and believe the gospel and upon doing so are justified before God, indwelt by the Holy Spirit, and caused to love God and His Law and to walk in zealousness for the good works that God has prepared.<button class="ref" data-refs="Acts 17:30-31|Romans 8:29-30|Ezekiel 36:26-27|Ephesians 2:10|Titus 2:14">7</button> We affirm that Christ's kingdom is at hand and that He will continue to work until all His enemies are defeated and justice is established in all the earth.<button class="ref" data-refs="Mark 1:15|Isaiah 42:4|1 Corinthians 15:25">8</button></p>
+      </div>
+      <div class="article__section">
+        <p><span class="article__label article__label--deny">We Deny</span>that there is any salvation from sin outside of faith in the Lord Jesus Christ as described in the Bible alone. We deny that a man's works contribute in any way to his salvation.<button class="ref" data-refs="John 14:6|Ephesians 2:8-9|1 Corinthians 15:1-4">9</button></p>
+      </div>
+      <nav class="article__nav"><a href="#article-10">← Article X</a><a href="#signers">Signers ↓</a></nav>
+    </article>
+
+    <!-- SIGNERS =================================================== -->
+    <details class="signers" id="signers">
+      <summary>Drafters &amp; Initial Signers</summary>
+      <ul>
+        <li><strong>Paul Abbott II</strong><small>Board Member · End Abortion Alabama</small></li>
+        <li><strong>Bill Ascol</strong><small>Pastor · Bethel Baptist Church Owasso · Board · Founders Ministries</small></li>
+        <li><strong>Brett Baggett</strong><small>Pastor · Ekklesia Muskogee · Board · Rescue Those</small></li>
+        <li><strong>Austin Beigel</strong><small>President · End Abortion Ohio</small></li>
+        <li><strong>Rachel Burkey</strong><small>Abolitionists Rising</small></li>
+        <li><strong>Sammi Cooper</strong><small>Founder · Imago Dei Ministries</small></li>
+        <li><strong>Dusty Deevers</strong><small>Pastor · Grace Reformed Baptist of Elgin · Board · Rescue Those</small></li>
+        <li><strong>Chris Gore</strong><small>Pastor · First Baptist of Beggs · Board · Liberty Rising Institute</small></li>
+        <li><strong>Wayne Groover</strong><small>Director of Education · Abolish Abortion NC</small></li>
+        <li><strong>T. Russell Hunter</strong><small>Founder · Abolitionists Rising</small></li>
+        <li><strong>Matt Kenitzer</strong><small>Pastor · St. John's Reformed · Director · Abolish Abortion PA</small></li>
+        <li><strong>Kevan Myers</strong><small>Pastor · Grace Christian Bible Fellowship · Board · Abortion is Murder Kansas &amp; Abolish Abortion Missouri</small></li>
+        <li><strong>Sam Riley</strong><small>Abolitionists Rising</small></li>
+        <li><strong>Brandon Scalf</strong><small>Pastor · Heritage Tulsa · President · Cruciform Ministries</small></li>
+        <li><strong>Erika Schanzenbach</strong><small>Life Bristol</small></li>
+        <li><strong>Wes Scroggins</strong><small>Executive Director · Abolish Abortion Missouri</small></li>
+        <li><strong>James Silberman</strong><small>Legislative Aide · Former, Abolitionists Rising</small></li>
+        <li><strong>Joseph Silk</strong><small>Former State Senator · President · Liberty Rising Institute</small></li>
+        <li><strong>Paul Thompson</strong><small>Pastor · East Side Baptist Church</small></li>
+        <li><strong>Nathan Weisser</strong><small>Abolitionists Rising · Director · "A Storm Comes Rolling Down the Plain"</small></li>
+        <li><strong>Susan White</strong><small>Steadfast Women</small></li>
+        <li><strong>David Buboltz</strong></li>
+        <li><strong>Blake Gideon</strong><small>Pastor · Edmond's First Baptist Church</small></li>
+        <li><strong>Jon Speed</strong><small>Pastor · By the Word Baptist Church</small></li>
+        <li><strong>Wesley Russell</strong><small>Pastor · Immanuel Baptist Church, Pikeville</small></li>
+        <li><strong>Jason Garwood</strong><small>Pastor · Cross &amp; Crown · Virginia Center for Public Theology</small></li>
+        <li><strong>Jarrod Ridge</strong><small>End Abortion Nebraska</small></li>
+        <li><strong>Michael Coughlin</strong><small>Things Above Us</small></li>
+        <li><strong>Rolley Haggard</strong><small>Abolitionist Society of Columbia, SC</small></li>
+        <li><strong>Sam Ketcher</strong><small>Hilltop Freewill Baptist Church</small></li>
+        <li><strong>Brittany Meeker</strong><small>So You Want the Truth About</small></li>
+        <li><strong>Nathaniel Morrison</strong><small>Grace Reformed Baptist Church, Norman OK</small></li>
+        <li><strong>Scott Packett</strong><small>North Athens Baptist Church, TN</small></li>
+        <li><strong>Russell Threet</strong><small>Forge Theological Seminary</small></li>
+        <li><strong>Tim Gillespie</strong><small>Abolish Abortion Oklahoma</small></li>
+        <li><strong>Mason Goodknight</strong><small>CORE Ministries</small></li>
+      </ul>
+    </details>
+
+  </main>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="footer__mark">The Norman Statement</div>
+    <p>
+      Original text &amp; authoritative version published by<br>
+      <strong>Abolitionists Rising</strong><br>
+      <a href="https://abolitionistsrising.com/norman-statement/" target="_blank" rel="noopener">abolitionistsrising.com/norman-statement</a>
+    </p>
+    <p style="margin-top:1rem">
+      Scripture text pre-baked at build time (<a href="https://bolls.life/" target="_blank" rel="noopener">bolls.life</a>):<br>
+      BSB · WEB · KJV · ASV — all public domain or Creative Commons.<br>
+      "Context ↗" opens <a href="https://www.biblegateway.com/" target="_blank" rel="noopener">Bible Gateway</a> in the selected translation.
+    </p>
+    <p>Tap any <span class="ref" style="pointer-events:none">n</span> to read the cited scripture inline.</p>
+    <small>A reader for The Norman Statement · part of <a href="/">Ask the Abolitionist</a> · abolitionist.ljs.app</small>
+  </footer>
+
+  <!-- Table of Contents Drawer -->
+
+  <!-- Scripture Bottom Sheet -->
+  <div class="sheet-scrim" id="scrim" aria-hidden="true"></div>
+  <section class="sheet" id="sheet" role="dialog" aria-modal="true" aria-labelledby="sheet-title" aria-hidden="true">
+    <div class="sheet__handle" aria-hidden="true"></div>
+    <button class="sheet__close" type="button" aria-label="Close scripture panel" id="sheet-close">×</button>
+    <header class="sheet__head">
+      <div class="sheet__eyebrow">Scripture</div>
+      <h3 class="sheet__title" id="sheet-title">Reference</h3>
+    </header>
+    <div class="sheet__body">
+      <div class="sheet__picker" role="tablist" aria-label="Bible translation">
+        <button class="picker-chip" role="tab" data-trans="bsb" aria-selected="false">BSB<small>Modern · 2022</small></button>
+        <button class="picker-chip" role="tab" data-trans="web" aria-selected="true">WEB<small>Modern · PD</small></button>
+        <button class="picker-chip" role="tab" data-trans="esv" aria-selected="false">ESV<small>2016</small></button>
+        <button class="picker-chip" role="tab" data-trans="kjv" aria-selected="false">KJV<small>1611</small></button>
+        <button class="picker-chip" role="tab" data-trans="asv" aria-selected="false">ASV<small>1901</small></button>
+      </div>
+      <p class="sheet__intro" id="sheet-intro">Translation: <strong id="trans-name">World English Bible</strong> · Tap "Context ↗" for the full chapter in ESV on Bible Gateway.</p>
+      <ul class="sheet__refs" id="sheet-refs"></ul>
+    </div>
+  </section>
+  </AppShell>
+
+  <script is:inline>
+    (() => {
+      // ---------- Scripture sheet ----------
+      const sheet   = document.getElementById('sheet');
+      const scrim   = document.getElementById('scrim');
+      const sheetTitle = document.getElementById('sheet-title');
+      const sheetRefs  = document.getElementById('sheet-refs');
+      const closeBtn   = document.getElementById('sheet-close');
+
+      // Translations known to the UI. `gatewayCode` maps to Bible Gateway's
+      // version code for the "Context ↗" link. `liveApi` means we have a
+      // runtime fallback if the pre-baked bundle is missing this ref.
+      const TRANSLATIONS = {
+        bsb: { name: 'Berean Standard Bible',     gatewayCode: 'BSB', liveApi: false },
+        web: { name: 'World English Bible',       gatewayCode: 'WEB', liveApi: true  },
+        esv: { name: 'English Standard Version',  gatewayCode: 'ESV', liveApi: false },
+        kjv: { name: 'King James Version',        gatewayCode: 'KJV', liveApi: true  },
+        asv: { name: 'American Standard Version', gatewayCode: 'ASV', liveApi: true  }
+      };
+      const STORAGE_KEY = 'ar-norman-translation';
+      let currentTrans = localStorage.getItem(STORAGE_KEY);
+      if (!TRANSLATIONS[currentTrans]) currentTrans = 'bsb';
+
+      const bibleGatewayUrl = (ref) => {
+        const code = TRANSLATIONS[currentTrans]?.gatewayCode || 'ESV';
+        return `https://www.biblegateway.com/passage/?search=${encodeURIComponent(ref)}&version=${code}`;
+      };
+
+      const passageCache = new Map();
+      const cacheKey = (trans, ref) => `${trans}::${ref}`;
+
+      const escapeHtml = (s) => s
+        .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+
+      const slug = (s) => s.replace(/[^a-z0-9]+/gi, '-').toLowerCase();
+
+      // ---------- Pre-baked bundle ----------
+      let prebaked = null;
+      let prebakedPromise = fetch('/passages.json', { cache: 'force-cache' })
+        .then(r => r.ok ? r.json() : {})
+        .catch(() => ({}))
+        .then(data => { prebaked = data; return data; });
+
+      function renderPassage(data) {
+        let verses = data.verses || [];
+        let truncated = false;
+        if (verses.length > 18) { verses = verses.slice(0, 18); truncated = true; }
+        const html = verses.map(v =>
+          `<span class="vnum">${v.v ?? v.verse}</span>${escapeHtml((v.t ?? v.text ?? '').trim())} `
+        ).join('') + (truncated ? ' <em>…</em>' : '');
+        return { ok: true, html, translation: data.name || TRANSLATIONS[currentTrans]?.name || '' };
+      }
+
+      async function fetchPassage(ref) {
+        const key = cacheKey(currentTrans, ref);
+        if (passageCache.has(key)) return passageCache.get(key);
+
+        // 1. Pre-baked bundle (instant)
+        const bundle = await prebakedPromise;
+        if (bundle?.[currentTrans]?.[ref]) {
+          const result = renderPassage(bundle[currentTrans][ref]);
+          passageCache.set(key, result);
+          return result;
+        }
+
+        // 2. Live API fallback (only for translations supported by bible-api.com)
+        if (TRANSLATIONS[currentTrans]?.liveApi) {
+          try {
+            const url = `https://bible-api.com/${encodeURIComponent(ref)}?translation=${currentTrans}`;
+            const res = await fetch(url);
+            if (!res.ok) throw new Error(`HTTP ${res.status}`);
+            const data = await res.json();
+            const normalized = {
+              verses: (data.verses || []).map(v => ({ v: v.verse, t: v.text.trim() })),
+              name: data.translation_name || TRANSLATIONS[currentTrans].name,
+            };
+            const result = renderPassage(normalized);
+            passageCache.set(key, result);
+            return result;
+          } catch (err) {
+            return { ok: false, error: err.message };
+          }
+        }
+
+        // 3. ESV without bundle: friendly message
+        if (currentTrans === 'esv') {
+          return {
+            ok: false,
+            error: 'ESV requires a pre-baked bundle. Generate one with an ESV_API_KEY from api.esv.org — see scripts/README.md.'
+          };
+        }
+        return { ok: false, error: 'Passage not available in selected translation.' };
+      }
+
+      // Currently-displayed references (kept so translation swap can re-render without re-opening)
+      let currentRefs = [];
+
+      function renderRefs(refs) {
+        sheetRefs.innerHTML = refs.map(r => `
+          <li data-ref="${escapeHtml(r)}">
+            <div class="ref-head">
+              <span class="ref-name">${escapeHtml(r)}</span>
+              <a class="ref-ctx" href="${bibleGatewayUrl(r)}" target="_blank" rel="noopener noreferrer">Context ↗</a>
+            </div>
+            <div class="ref-body loading" id="body-${slug(r)}">Loading passage…</div>
+          </li>
+        `).join('');
+
+        refs.forEach(async (r) => {
+          const body = document.getElementById(`body-${slug(r)}`);
+          if (!body) return;
+          const result = await fetchPassage(r);
+          if (!body.isConnected) return;
+          body.classList.remove('loading', 'error');
+          if (result.ok) {
+            body.innerHTML = result.html +
+              `<small class="ref-trans">${escapeHtml(result.translation)}</small>`;
+          } else {
+            body.classList.add('error');
+            body.innerHTML =
+              `Couldn't load passage. <a href="${bibleGatewayUrl(r)}" target="_blank" rel="noopener noreferrer">Open in Bible Gateway</a>.`;
+          }
+        });
+      }
+
+      function openSheet(refsStr, footnoteNum) {
+        const refs = refsStr.split('|').map(r => r.trim()).filter(Boolean);
+        currentRefs = refs;
+        sheetTitle.textContent = `Footnote ${footnoteNum}`;
+        renderRefs(refs);
+
+        sheet.classList.add('open');
+        scrim.classList.add('open');
+        sheet.setAttribute('aria-hidden', 'false');
+        document.body.classList.add('panel-open', 'sheet-is-open');
+
+        if (window.plausible) {
+          window.plausible('Scripture Open', {
+            props: { footnote: footnoteNum, refs: refs.join('; '), translation: currentTrans }
+          });
+        }
+      }
+      function closeSheet() {
+        sheet.classList.remove('open');
+        scrim.classList.remove('open');
+        sheet.setAttribute('aria-hidden', 'true');
+        document.body.classList.remove('sheet-is-open');
+        if (!toc.classList.contains('open')) document.body.classList.remove('panel-open');
+      }
+
+      document.addEventListener('click', (e) => {
+        const ref = e.target.closest('.ref');
+        if (ref && ref.dataset.refs) {
+          openSheet(ref.dataset.refs, ref.textContent.trim());
+        }
+      });
+      closeBtn.addEventListener('click', closeSheet);
+      // Scrim tap dismisses whichever panel is open (mobile only — scrim is
+      // hidden via CSS on desktop)
+      scrim.addEventListener('click', () => { closeSheet(); closeToc(); });
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') { closeSheet(); closeToc(); }
+      });
+
+      // ---------- Translation picker ----------
+      const picker   = document.querySelector('.sheet__picker');
+      const transName = document.getElementById('trans-name');
+
+      function setTranslation(code) {
+        if (!TRANSLATIONS[code] || code === currentTrans) return;
+        currentTrans = code;
+        localStorage.setItem(STORAGE_KEY, code);
+        picker.querySelectorAll('.picker-chip').forEach(c => {
+          c.setAttribute('aria-selected', c.dataset.trans === code ? 'true' : 'false');
+        });
+        transName.textContent = TRANSLATIONS[code].name;
+        if (currentRefs.length) renderRefs(currentRefs);
+        if (window.plausible) {
+          window.plausible('Translation Change', { props: { translation: code } });
+        }
+      }
+
+      // Initialize chips: hide those with no data (no pre-baked bundle and no
+      // live API), mark the saved selection, and fall back to BSB if the
+      // previously-saved translation is no longer available.
+      prebakedPromise.then((bundle) => {
+        const haveBundle = (code) => bundle?.[code] && Object.keys(bundle[code]).length > 0;
+        picker.querySelectorAll('.picker-chip').forEach(chip => {
+          const code = chip.dataset.trans;
+          const usable = haveBundle(code) || TRANSLATIONS[code]?.liveApi;
+          if (!usable) chip.remove();
+        });
+        // If the saved choice got removed, fall back
+        if (!picker.querySelector(`.picker-chip[data-trans="${currentTrans}"]`)) {
+          currentTrans = 'bsb';
+          if (!picker.querySelector('.picker-chip[data-trans="bsb"]')) {
+            currentTrans = picker.querySelector('.picker-chip')?.dataset.trans || 'web';
+          }
+          localStorage.setItem(STORAGE_KEY, currentTrans);
+        }
+        picker.querySelectorAll('.picker-chip').forEach(c => {
+          c.setAttribute('aria-selected', c.dataset.trans === currentTrans ? 'true' : 'false');
+        });
+        transName.textContent = TRANSLATIONS[currentTrans].name;
+      });
+
+      picker.addEventListener('click', (e) => {
+        const chip = e.target.closest('.picker-chip');
+        if (chip && chip.dataset.trans) setTranslation(chip.dataset.trans);
+      });
+
+      // ---------- TOC ----------
+      // The article list now lives in the shared app sidebar, and AppShell
+      // owns the mobile drawer (links carry data-shell-close). Scroll-spy
+      // below highlights #toc-list a directly — no drawer wiring needed here.
+
+      // ---------- Reading progress ----------
+      const progress = document.getElementById('progress');
+      const updateProgress = () => {
+        const h = document.documentElement;
+        const scrolled = h.scrollTop / (h.scrollHeight - h.clientHeight);
+        progress.style.width = Math.max(0, Math.min(100, scrolled * 100)) + '%';
+      };
+      document.addEventListener('scroll', updateProgress, { passive: true });
+      updateProgress();
+
+      // ---------- Current-article highlight + indicator bar ----------
+      const indicator      = document.getElementById('indicator');
+      const indicatorNum   = document.getElementById('indicator-num');
+      const indicatorTitle = document.getElementById('indicator-title');
+      const indicatorCount = document.getElementById('indicator-count');
+
+      // Map each section id → { num, title, countLabel }
+      const articleEls = Array.from(document.querySelectorAll('article.article'));
+      const totalArticles = articleEls.length;
+      const sectionMeta = new Map();
+
+      articleEls.forEach((el, i) => {
+        sectionMeta.set(el.id, {
+          num:   el.querySelector('.article__number')?.textContent?.trim() || '',
+          title: el.querySelector('.article__title')?.textContent?.trim() || '',
+          count: `${i + 1} / ${totalArticles}`
+        });
+      });
+      sectionMeta.set('signers', { num: 'Appendix', title: 'Drafters & Signers', count: '' });
+
+      const articles = document.querySelectorAll('article.article, details.signers');
+
+      const obs = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            const id = entry.target.id;
+
+            // TOC highlight
+            document.querySelectorAll('#toc-list a').forEach(a => a.classList.remove('current'));
+            const link = document.querySelector(`#toc-list a[href="#${id}"]`);
+            if (link) link.classList.add('current');
+
+            // Indicator (only if the optional indicator bar is present)
+            const meta = sectionMeta.get(id);
+            if (meta && indicator) {
+              indicatorNum.textContent   = meta.num;
+              indicatorTitle.textContent = meta.title;
+              indicatorCount.textContent = meta.count;
+              indicator.classList.remove('hidden');
+            }
+          }
+        });
+      }, { rootMargin: '-45% 0px -45% 0px' });
+      articles.forEach(a => { if (a.id) obs.observe(a); });
+
+      // Hide indicator when back up to hero/preamble
+      const hero = document.querySelector('.hero');
+      const heroObs = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting && indicator) indicator.classList.add('hidden');
+        });
+      }, { rootMargin: '0px 0px -60% 0px' });
+      if (hero) heroObs.observe(hero);
+    })();
+  </script>
+</body>
+</html>

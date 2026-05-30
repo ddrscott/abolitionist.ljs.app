@@ -1,5 +1,5 @@
 ---
-import SiteHeader from '@/components/SiteHeader.astro';
+import AppShell from '@/components/AppShell.astro';
 import { QuestionsBrowser } from '@/components/QuestionsBrowser';
 import '@/styles/questions.css';
 ---
@@ -32,10 +32,11 @@ import '@/styles/questions.css';
       data-api="https://plausible.ljs.app/api/event"
       src="https://plausible.ljs.app/js/script.js"></script>
   </head>
-  <body class="app">
-    <header class="topbar"><SiteHeader showSearch={false} /></header>
-    <main class="questions-main">
-      <QuestionsBrowser client:load />
-    </main>
+  <body>
+    <AppShell barTitle="Questions">
+      <main class="questions-main">
+        <QuestionsBrowser client:load />
+      </main>
+    </AppShell>
   </body>
 </html>

@@ -9,12 +9,6 @@ import {
 } from 'react';
 import Fuse from 'fuse.js';
 import {
-  Plus,
-  PanelLeft,
-  PanelLeftClose,
-  FileText,
-  Compass,
-  ExternalLink,
   Share2,
   Check,
   ArrowUp,
@@ -24,8 +18,6 @@ import {
   Loader2,
   AlertTriangle,
   PenLine,
-  MessageCircleQuestion,
-  LayoutGrid,
 } from 'lucide-react';
 import {
   DetailPanel,
@@ -60,8 +52,6 @@ type IndexedQA = { q: string; a: string; t: string; u: string; qt?: string };
 
 type TopicCount = { t: string; n: number };
 
-type SessionSummary = { id: string; title: string; updated_at: string };
-
 const MAX_SUGGESTIONS = 6;
 
 const SAMPLE_QUESTIONS = [
@@ -76,20 +66,6 @@ const SAMPLE_QUESTIONS = [
 function titleFromKey(key: string): string {
   const base = key.replace(/\.mdx?$/i, '').split('/').pop() ?? key;
   return base.replace(/-/g, ' ');
-}
-
-function relativeTime(sqlUtc: string): string {
-  const t = Date.parse(sqlUtc.replace(' ', 'T') + 'Z');
-  if (Number.isNaN(t)) return '';
-  const diff = Date.now() - t;
-  const mins = Math.round(diff / 60000);
-  if (mins < 1) return 'just now';
-  if (mins < 60) return `${mins}m ago`;
-  const hrs = Math.round(mins / 60);
-  if (hrs < 24) return `${hrs}h ago`;
-  const days = Math.round(hrs / 24);
-  if (days < 30) return `${days}d ago`;
-  return new Date(t).toLocaleDateString();
 }
 
 function sessionIdFromPath(): string | null {
@@ -113,18 +89,8 @@ export function ChatBox() {
   // --- session + shell state ---
   const [sessionId, setSessionId] = useState<string | null>(null);
   const [readOnly, setReadOnly] = useState(false);
-  const [sessions, setSessions] = useState<SessionSummary[]>([]);
-  // Sidebar visibility. `null` = use the viewport default (shown on desktop,
-  // hidden on mobile) — lets CSS decide without a hydration mismatch. `true`/
-  // `false` are explicit user toggles.
-  const [sidebarOpen, setSidebarOpen] = useState<boolean | null>(null);
   const [copied, setCopied] = useState(false);
 
-  function closeSidebarIfMobile() {
-    if (typeof window !== 'undefined' && window.matchMedia('(max-width: 860px)').matches) {
-      setSidebarOpen(false);
-    }
-  }
   // Source detail panel (right on desktop, bottom sheet on mobile).
   const [detail, setDetail] = useState<DetailTarget | null>(null);
 
@@ -133,6 +99,14 @@ export function ChatBox() {
   const messagesRef = useRef<Message[]>([]);
   useEffect(() => {
     messagesRef.current = messages;
+  }, [messages]);
+
+  // The shared app header (AppShell) shows the current question as its title.
+  // The chat is a React island inside the Astro shell, so we write into the
+  // header's title element rather than rendering our own bar.
+  useEffect(() => {
+    const el = document.getElementById('app-shell-title');
+    if (el) el.textContent = messages.find((m) => m.role === 'user')?.content?.trim() ?? '';
   }, [messages]);
 
   function setSession(id: string | null) {
@@ -154,17 +128,6 @@ export function ChatBox() {
 
   // --- session persistence ---
 
-  async function refreshSessions() {
-    try {
-      const res = await fetch('/api/sessions', { headers: { accept: 'application/json' } });
-      if (!res.ok) return;
-      const data = (await res.json()) as { sessions?: SessionSummary[] };
-      setSessions(data.sessions ?? []);
-    } catch {
-      /* non-fatal */
-    }
-  }
-
   async function saveCurrent(msgs: Message[]) {
     if (readOnlyRef.current) return;
     const savable = msgs
@@ -183,7 +146,6 @@ export function ChatBox() {
         setSession(id);
         window.history.replaceState({ id }, '', `/c/${id}`);
       }
-      refreshSessions();
     } catch {
       /* non-fatal */
     }
@@ -205,24 +167,6 @@ export function ChatBox() {
     } catch {
       /* leave screen as-is */
     }
-  }
-
-  function newChat() {
-    setMessages([]);
-    setSession(null);
-    setReadonly(false);
-    setFeedback({});
-    composerRef.current?.clear();
-    closeSidebarIfMobile();
-    window.history.pushState({}, '', '/');
-    setTimeout(() => composerRef.current?.focus(), 0);
-  }
-
-  function openSession(id: string) {
-    closeSidebarIfMobile();
-    if (id === sessionIdRef.current) return;
-    window.history.pushState({ id }, '', `/c/${id}`);
-    loadSession(id);
   }
 
   async function share() {
@@ -260,7 +204,6 @@ export function ChatBox() {
         setTimeout(() => composerRef.current?.focus(), 0);
       }
     }
-    refreshSessions();
 
     const onPop = () => {
       const pid = sessionIdFromPath();
@@ -469,8 +412,6 @@ export function ChatBox() {
 
   const isEmpty = messages.length === 0;
   const composerPlaceholder = readOnly ? 'Ask your own question…' : 'Ask the abolitionist…';
-  // Conversation header text — the original question.
-  const convoTitle = messages.find((m) => m.role === 'user')?.content?.trim() ?? '';
 
   const composer = (
     <Composer
@@ -485,112 +426,9 @@ export function ChatBox() {
     />
   );
 
-  const shellClass =
-    'app-shell' +
-    (sidebarOpen === true ? ' sidebar-open' : '') +
-    (sidebarOpen === false ? ' sidebar-collapsed' : '');
-
   return (
-    <div className={shellClass}>
-      <aside className="sidebar" aria-label="Navigation and chats">
-        <div className="sidebar-head">
-          <a className="sidebar-brand" href="/" onClick={() => closeSidebarIfMobile()}>
-            <img src="/icon-full.png" alt="" width="26" height="26" />
-            <span>Ask the Abolitionist</span>
-          </a>
-          <button
-            type="button"
-            className="sidebar-collapse"
-            onClick={() => setSidebarOpen(false)}
-            aria-label="Collapse sidebar"
-            title="Collapse sidebar"
-          >
-            <PanelLeftClose size={18} aria-hidden="true" />
-          </button>
-        </div>
-
-        <button type="button" className="new-chat" onClick={newChat}>
-          <Plus size={18} aria-hidden="true" /> New chat
-        </button>
-
-        <nav className="sidebar-nav" aria-label="Resources">
-          <a href="/questions/">
-            <MessageCircleQuestion size={16} className="nav-ico" aria-hidden="true" /> Questions
-          </a>
-          <a href="/bingo/">
-            <LayoutGrid size={16} className="nav-ico" aria-hidden="true" /> Bingo
-          </a>
-          <a href="/pages/">
-            <FileText size={16} className="nav-ico" aria-hidden="true" /> Articles
-          </a>
-          <a href="/pages/journey/">
-            <Compass size={16} className="nav-ico" aria-hidden="true" /> Journey
-          </a>
-          <a href="https://abolitionistsrising.com" rel="noopener">
-            <ExternalLink size={16} className="nav-ico" aria-hidden="true" /> Abolitionists Rising
-          </a>
-          <a href="https://freethestates.org" rel="noopener">
-            <ExternalLink size={16} className="nav-ico" aria-hidden="true" /> Free the States
-          </a>
-        </nav>
-
-        <div className="recents">
-          <div className="recents-label">Recent chats</div>
-          {sessions.length === 0 ? (
-            <p className="recents-empty">Your chats show up here so you can pick up where you left off.</p>
-          ) : (
-            <ul>
-              {sessions.map((s) => (
-                <li key={s.id}>
-                  <button
-                    type="button"
-                    className={s.id === sessionId ? 'active' : ''}
-                    onClick={() => openSession(s.id)}
-                    title={s.title}
-                  >
-                    <span className="recent-title">{s.title || 'Untitled chat'}</span>
-                    <span className="recent-time">{relativeTime(s.updated_at)}</span>
-                  </button>
-                </li>
-              ))}
-            </ul>
-          )}
-        </div>
-
-        <div className="sidebar-foot">
-          <p className="sidebar-tagline">
-            Saving babies with data by{' '}
-            <a href="https://askscottpierce.com" rel="noopener">Scott Pierce</a>
-          </p>
-          <div className="sidebar-foot-links">
-            <a href="/about/">About</a>
-            <span aria-hidden="true">·</span>
-            <a href="/pages/legal/privacy/">Privacy</a>
-            <span aria-hidden="true">·</span>
-            <a href="/pages/legal/terms/">Terms</a>
-          </div>
-        </div>
-      </aside>
-
-      {sidebarOpen && <div className="sidebar-scrim" onClick={() => setSidebarOpen(false)} />}
-
+    <>
       <div className={`chatbox${isEmpty ? ' is-empty' : ''}`}>
-        <header className={`chat-bar${convoTitle ? ' chat-bar--titled' : ''}`}>
-          <button
-            type="button"
-            className="icon-btn menu-btn"
-            onClick={() => setSidebarOpen(true)}
-            aria-label="Open sidebar"
-          >
-            <PanelLeft size={20} aria-hidden="true" />
-          </button>
-          {convoTitle && (
-            <span className="chat-title" title={convoTitle}>
-              {convoTitle}
-            </span>
-          )}
-        </header>
-
         {readOnly && (
           <div className="shared-banner">You’re viewing a shared answer. Ask your own question below ↓</div>
         )}
@@ -726,7 +564,7 @@ export function ChatBox() {
       </div>
 
       <DetailPanel detail={detail} onClose={() => setDetail(null)} />
-    </div>
+    </>
   );
 }
 

@@ -1,0 +1,206 @@
+/* =====================================================================
+   App shell — the ONE persistent frame every page renders inside.
+   Replaces the three former bespoke sidebars (ChatBox's React sidebar,
+   CustomSidebar's .abolition-sidebar, and the Norman reader's recolored
+   TOC). Layout: cream sidebar (permanent rail on desktop, left drawer on
+   mobile) | main column (content + a mobile-only top bar with hamburger).
+   ===================================================================== */
+@import './tokens.css';
+
+*, *::before, *::after { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; }
+body { font-family: var(--ar-font-body); color: var(--ar-ink); background: var(--ar-paper); }
+
+.app-shell {
+  display: flex;
+  min-height: 100vh;
+  min-height: 100dvh;
+  position: relative;
+}
+
+/* ---- The one shared sidebar ---------------------------------------- */
+.app-shell__sidebar {
+  flex: none;
+  width: 264px;
+  display: flex;
+  flex-direction: column;
+  border-right: 1px solid var(--ar-secondary);
+  background: var(--ar-secondary-cream);
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  height: 100dvh;
+  overflow: hidden;
+}
+.app-sidebar {
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+  padding: 0.85rem;
+  flex: 1;
+  min-height: 0;
+  box-sizing: border-box;
+}
+.app-sidebar__brand {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  text-decoration: none;
+  color: var(--ar-primary);
+  font-family: var(--ar-font-display);
+  font-weight: 700;
+  font-size: 1.05rem;
+  padding: 0.15rem 0.3rem;
+}
+.app-sidebar__brand img { border-radius: 4px; flex: none; }
+.app-sidebar__cta {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 0.55rem 0.8rem;
+  background: var(--ar-primary);
+  color: var(--ar-blush);
+  border: 2px solid var(--ar-primary);
+  border-radius: var(--ar-radius-btn);
+  font-family: var(--ar-font-body);
+  font-size: 1rem;
+  text-decoration: none;
+}
+.app-sidebar__cta:hover { background: var(--ar-primary-dark); border-color: var(--ar-primary-dark); color: var(--ar-blush); }
+.app-sidebar__cta svg { flex: none; }
+
+.app-sidebar__nav { display: flex; flex-direction: column; }
+.app-sidebar__nav a {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.42rem 0.6rem;
+  color: var(--ar-primary);
+  text-decoration: none;
+  font-size: 0.95rem;
+  line-height: 1.35;
+  border-radius: var(--ar-radius-btn);
+}
+.app-sidebar__nav a:hover { background: var(--ar-blush); }
+.app-sidebar__nav a[aria-current='page'] { background: var(--ar-blush); box-shadow: inset 2px 0 0 var(--ar-tertiary); }
+.app-sidebar__nav a.ext { color: var(--ar-secondary); font-size: 0.88rem; }
+.app-sidebar__nav-sep { height: 1px; background: var(--ar-secondary); opacity: 0.5; margin: 0.35rem 0.6rem; }
+
+/* Page-specific extras (recent chats, article TOC, journey list) */
+.app-sidebar__extra { flex: 1 1 auto; min-height: 0; overflow-y: auto; }
+.app-sidebar__label {
+  font-family: var(--ar-font-caps);
+  font-size: 0.68rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--ar-secondary);
+  padding: 0.5rem 0.5rem 0.3rem;
+}
+
+.app-sidebar__foot {
+  flex: none;
+  border-top: 1px solid var(--ar-secondary);
+  padding-top: 0.8rem;
+  margin-top: 0.4rem;
+  font-size: 0.8rem;
+  color: var(--ar-secondary);
+  line-height: 1.6;
+}
+.app-sidebar__foot p { margin: 0; }
+.app-sidebar__foot a { color: var(--ar-tertiary); text-decoration: none; }
+.app-sidebar__foot a:hover { text-decoration: underline; }
+.app-sidebar__footlinks { margin-top: 0.5rem; display: flex; gap: 0.4rem; }
+.app-sidebar__footlinks a { color: var(--ar-secondary); }
+
+/* ---- Main column --------------------------------------------------- */
+.app-shell__main {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+}
+/* One shared sticky header on every page: sidebar toggle + title, no nav. */
+.app-shell__bar {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.45rem 0.7rem;
+  min-height: 3rem;
+  border-bottom: 1px solid var(--ar-secondary);
+  background: var(--ar-paper);
+  position: sticky;
+  top: 0;
+  z-index: 30;
+}
+.app-shell__menu {
+  display: inline-grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border: none;
+  background: transparent;
+  color: var(--ar-primary);
+  border-radius: var(--ar-radius-btn);
+  cursor: pointer;
+}
+.app-shell__menu:hover { background: var(--ar-blush); }
+.app-shell__bartitle {
+  font-family: var(--ar-font-display);
+  font-weight: 700;
+  color: var(--ar-primary);
+  font-size: 1rem;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.app-shell__content { flex: 1; min-height: 0; display: flex; flex-direction: column; }
+.app-shell__scrim { display: none; }
+
+/* Recent-chats island (home only) — lives in the sidebar extra slot */
+.recent-chats ul { list-style: none; margin: 0; padding: 0; }
+.recent-chats li { margin: 0; }
+.recent-chats a {
+  display: flex;
+  flex-direction: column;
+  gap: 0.1rem;
+  padding: 0.42rem 0.6rem;
+  border-radius: var(--ar-radius-btn);
+  text-decoration: none;
+}
+.recent-chats a:hover { background: var(--ar-blush); }
+.recent-chats a.active { background: var(--ar-blush); box-shadow: inset 2px 0 0 var(--ar-tertiary); }
+.recent-chats__title { color: var(--ar-ink); font-size: 0.9rem; line-height: 1.25; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.recent-chats__time { color: var(--ar-secondary); font-size: 0.7rem; font-style: italic; }
+.recent-chats__empty { color: var(--ar-secondary); font-size: 0.85rem; padding: 0 0.6rem; margin: 0; }
+
+/* ---- Desktop: the toggle collapses the permanent rail -------------- */
+@media (min-width: 861px) {
+  .app-shell.is-collapsed .app-shell__sidebar { display: none; }
+}
+
+/* ---- Mobile: sidebar collapses to a LEFT drawer -------------------- */
+@media (max-width: 860px) {
+  .app-shell__sidebar {
+    position: fixed;
+    top: 0; left: 0; bottom: 0;
+    height: 100%;
+    z-index: 60;
+    transform: translateX(-100%);
+    transition: transform 0.3s var(--ar-ease);
+    box-shadow: var(--ar-shadow-sticky);
+  }
+  .app-shell.is-open .app-shell__sidebar { transform: translateX(0); }
+  .app-shell.is-open .app-shell__scrim {
+    display: block;
+    position: fixed;
+    inset: 0;
+    z-index: 55;
+    background: rgba(35, 1, 2, 0.4);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .app-shell__sidebar { transition: none; }
+}

@@ -1,37 +1,20 @@
 ---
+import BaseLayout from '@/layouts/BaseLayout.astro';
 import AppShell from '@/components/AppShell.astro';
 import '@/styles/norman.css';
 ---
-<!doctype html>
-<html lang="en">
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-  <meta name="color-scheme" content="only light" />
-  <meta name="theme-color" content="#430607" />
-  <meta name="description" content="A mobile-friendly reading of The Norman Statement on the Abolition of Abortion, with tappable inline scripture passages. Published by Abolitionists Rising." />
-  <title>The Norman Statement · Ask the Abolitionist</title>
-
-  <meta property="og:type" content="website" />
-  <meta property="og:url" content="https://abolitionist.ljs.app/norman/" />
-  <meta property="og:site_name" content="Ask the Abolitionist" />
-  <meta property="og:title" content="The Norman Statement · On the Abolition of Abortion" />
-  <meta property="og:description" content="The Norman Statement — eleven articles — with tappable inline scripture passages." />
-  <meta property="og:image" content="https://abolitionist.ljs.app/icon-full.png" />
-  <meta name="twitter:card" content="summary" />
-  <meta name="twitter:title" content="The Norman Statement · On the Abolition of Abortion" />
-  <meta name="twitter:description" content="The Norman Statement — eleven articles — with tappable inline scripture passages." />
-
-  <link rel="icon" href="/icon-full.png" type="image/png" />
-  <link rel="apple-touch-icon" href="/icon-full.png" />
-
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@400;700;900&family=EB+Garamond:ital,wght@0,400;0,500;0,700;1,400&family=Oswald:wght@400;500;600&family=IM+Fell+English+SC&display=swap" rel="stylesheet" />
-
-  <script defer data-domain="abolitionist.ljs.app" data-api="https://plausible.ljs.app/api/event" src="https://plausible.ljs.app/js/script.js"></script>
-</head>
-<body>
+<BaseLayout
+  title="The Norman Statement · Ask the Abolitionist"
+  description="A mobile-friendly reading of The Norman Statement on the Abolition of Abortion, with tappable inline scripture passages. Published by Abolitionists Rising."
+  ogTitle="The Norman Statement · On the Abolition of Abortion"
+  ogDescription="The Norman Statement — eleven articles — with tappable inline scripture passages."
+  ogImage="https://abolitionist.ljs.app/icon-full.png"
+>
+  <Fragment slot="head">
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@400;700;900&family=EB+Garamond:ital,wght@0,400;0,500;0,700;1,400&family=Oswald:wght@400;500;600&family=IM+Fell+English+SC&display=swap" rel="stylesheet" />
+  </Fragment>
   <AppShell barTitle="The Norman Statement">
     <Fragment slot="sidebar">
       <div class="app-sidebar__label">In this statement</div>
@@ -470,8 +453,7 @@ import '@/styles/norman.css';
         sheet.classList.remove('open');
         scrim.classList.remove('open');
         sheet.setAttribute('aria-hidden', 'true');
-        document.body.classList.remove('sheet-is-open');
-        if (!toc.classList.contains('open')) document.body.classList.remove('panel-open');
+        document.body.classList.remove('sheet-is-open', 'panel-open');
       }
 
       document.addEventListener('click', (e) => {
@@ -481,11 +463,11 @@ import '@/styles/norman.css';
         }
       });
       closeBtn.addEventListener('click', closeSheet);
-      // Scrim tap dismisses whichever panel is open (mobile only — scrim is
-      // hidden via CSS on desktop)
-      scrim.addEventListener('click', () => { closeSheet(); closeToc(); });
+      // Scrim tap dismisses the sheet (mobile only — scrim is hidden via CSS
+      // on desktop).
+      scrim.addEventListener('click', closeSheet);
       document.addEventListener('keydown', (e) => {
-        if (e.key === 'Escape') { closeSheet(); closeToc(); }
+        if (e.key === 'Escape') closeSheet();
       });
 
       // ---------- Translation picker ----------
@@ -605,5 +587,4 @@ import '@/styles/norman.css';
       if (hero) heroObs.observe(hero);
     })();
   </script>
-</body>
-</html>
+</BaseLayout>

@@ -1,0 +1,75 @@
+---
+/**
+ * The document shell for every custom (non-Starlight) page: <html>, <head>
+ * with the shared meta/OG/favicon/analytics, and <body>. Pages pass their
+ * own title/description/OG and render their content into the default slot;
+ * a "head" slot is available for page-specific tags (e.g. font links).
+ *
+ * Starlight routes (/pages/*) own their own document and don't use this.
+ */
+interface Props {
+  title: string;
+  description?: string;
+  ogTitle?: string;
+  ogDescription?: string;
+  ogUrl?: string;
+  ogImage?: string;
+  ogType?: string;
+  twitterCard?: 'summary' | 'summary_large_image';
+  twitterDescription?: string;
+  bodyClass?: string;
+}
+const {
+  title,
+  description,
+  ogTitle,
+  ogDescription,
+  ogUrl,
+  ogImage,
+  ogType = 'website',
+  twitterCard = 'summary',
+  twitterDescription,
+  bodyClass,
+} = Astro.props;
+
+const canonical = ogUrl ?? new URL(Astro.url.pathname, Astro.site).href;
+const ogT = ogTitle ?? title;
+const ogD = ogDescription ?? description;
+const twD = twitterDescription ?? ogD;
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="only light" />
+    <meta name="theme-color" content="#430607" />
+    <title>{title}</title>
+    {description && <meta name="description" content={description} />}
+
+    <meta property="og:type" content={ogType} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:site_name" content="Ask the Abolitionist" />
+    <meta property="og:title" content={ogT} />
+    {ogD && <meta property="og:description" content={ogD} />}
+    {ogImage && <meta property="og:image" content={ogImage} />}
+
+    <meta name="twitter:card" content={twitterCard} />
+    <meta name="twitter:title" content={ogT} />
+    {twD && <meta name="twitter:description" content={twD} />}
+
+    <link rel="icon" href="/icon-full.png" type="image/png" />
+    <link rel="apple-touch-icon" href="/icon-full.png" />
+    <script
+      defer
+      data-domain="abolitionist.ljs.app"
+      data-api="https://plausible.ljs.app/api/event"
+      src="https://plausible.ljs.app/js/script.js"></script>
+
+    <slot name="head" />
+  </head>
+  <body class={bodyClass}>
+    <slot />
+  </body>
+</html>

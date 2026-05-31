@@ -1,56 +1,26 @@
 ---
+import BaseLayout from '@/layouts/BaseLayout.astro';
 import AppShell from '@/components/AppShell.astro';
 import { ChatBox } from '@/components/ChatBox';
 import { RecentChats } from '@/components/RecentChats';
 import '@/styles/home.css';
 ---
 
-<!doctype html>
-<html lang="en">
-  <head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="color-scheme" content="only light" />
-    <meta name="theme-color" content="#430607" />
-    <title>Ask the Abolitionist</title>
-    <meta
-      name="description"
-      content="Saving babies with data. Direct answers and rebuttals for the abolition of abortion."
-    />
-    <meta property="og:title" content="Ask the Abolitionist" />
-    <meta
-      property="og:description"
-      content="Saving babies with data. Direct answers and rebuttals for the abolition of abortion."
-    />
-    <meta property="og:type" content="website" />
-    <meta property="og:url" content="https://abolitionist.ljs.app/" />
-    <meta name="twitter:card" content="summary" />
-    {/* twitter:title / :description default to the site; the Worker rewrites
-        all OG/twitter tags when serving a shared /c/<id> link so it unfurls
-        with the asked question. */}
-    <meta name="twitter:title" content="Ask the Abolitionist" />
-    <meta
-      name="twitter:description"
-      content="Saving babies with data. Direct answers and rebuttals on abortion, grounded in the movement’s writings and talks, with every source shown."
-    />
-    <link rel="icon" href="/icon-full.png" type="image/png" />
-    <link rel="apple-touch-icon" href="/icon-full.png" />
-    <script
-      defer
-      data-domain="abolitionist.ljs.app"
-      data-api="https://plausible.ljs.app/api/event"
-      src="https://plausible.ljs.app/js/script.js"></script>
-  </head>
-  <body class="app">
-    {/* Server-rendered heading for SEO — the visible brand lives in the
-        (client-rendered) sidebar, claude.ai-style. */}
-    <h1 class="sr-only">Ask the Abolitionist</h1>
+{/* twitter:title/:description default to the site; the Worker rewrites all
+    OG/twitter tags when serving a shared /c/<id> link so it unfurls with the
+    asked question. */}
+<BaseLayout
+  title="Ask the Abolitionist"
+  description="Saving babies with data. Direct answers and rebuttals for the abolition of abortion."
+  twitterDescription="Saving babies with data. Direct answers and rebuttals on abortion, grounded in the movement’s writings and talks, with every source shown."
+  bodyClass="app"
+>
+  {/* Server-rendered heading for SEO — the visible brand lives in the
+      (client-rendered) sidebar, claude.ai-style. */}
+  <h1 class="sr-only">Ask the Abolitionist</h1>
 
-    {/* Shared app shell (sidebar + nav) wraps the conversation. The chat's
-        recent-chats list is its own island in the sidebar slot. */}
-    <AppShell>
-      <RecentChats client:load slot="sidebar" />
-      <ChatBox client:load />
-    </AppShell>
-  </body>
-</html>
+  <AppShell>
+    <RecentChats client:load slot="sidebar" />
+    <ChatBox client:load />
+  </AppShell>
+</BaseLayout>

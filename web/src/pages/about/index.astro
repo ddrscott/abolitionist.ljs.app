@@ -1,4 +1,5 @@
 ---
+import BaseLayout from '@/layouts/BaseLayout.astro';
 import AppShell from '@/components/AppShell.astro';
 import '@/styles/about.css';
 
@@ -6,32 +7,10 @@ const YT = 'https://www.youtube.com/@AbolitionistsRising';
 const DISCORD = 'https://discord.gg/jfUrwKsPcx';
 ---
 
-<!doctype html>
-<html lang="en">
-  <head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="color-scheme" content="only light" />
-    <meta name="theme-color" content="#430607" />
-    <title>About · Ask the Abolitionist</title>
-    <meta
-      name="description"
-      content="Saving babies with data. Direct, sourced answers and rebuttals on abortion from the abolitionist movement."
-    />
-    <meta property="og:title" content="About · Ask the Abolitionist" />
-    <meta property="og:description" content="Saving babies with data. Direct, sourced answers and rebuttals on abortion from the abolitionist movement." />
-    <meta property="og:type" content="website" />
-    <meta property="og:url" content="https://abolitionist.ljs.app/about/" />
-    <meta name="twitter:card" content="summary" />
-    <link rel="icon" href="/icon-full.png" type="image/png" />
-    <link rel="apple-touch-icon" href="/icon-full.png" />
-    <script
-      defer
-      data-domain="abolitionist.ljs.app"
-      data-api="https://plausible.ljs.app/api/event"
-      src="https://plausible.ljs.app/js/script.js"></script>
-  </head>
-  <body>
+<BaseLayout
+  title="About · Ask the Abolitionist"
+  description="Saving babies with data. Direct, sourced answers and rebuttals on abortion from the abolitionist movement."
+>
     <AppShell barTitle="About">
       <main class="about-main">
       <h1>About</h1>
@@ -95,5 +74,4 @@ const DISCORD = 'https://discord.gg/jfUrwKsPcx';
       </p>
       </main>
     </AppShell>
-  </body>
-</html>
+</BaseLayout>

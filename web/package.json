@@ -14,7 +14,6 @@
     "@astrojs/mdx": "^4.0.0",
     "@astrojs/react": "^4.1.0",
     "@astrojs/starlight": "^0.34.0",
-    "@excalidraw/excalidraw": "^0.18.1",
     "astro": "^5.8.0",
     "fuse.js": "^7.3.0",
     "lucide-react": "^1.17.0",

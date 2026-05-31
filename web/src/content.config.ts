@@ -1,5 +1,4 @@
 import { defineCollection, z } from 'astro:content';
-import { docsSchema } from '@astrojs/starlight/schema';
 import { glob } from 'astro/loaders';
 
 // Extend Starlight's frontmatter schema with the fields our extractor emits.
@@ -45,6 +44,14 @@ export const collections = {
         return `pages/${stripped}`;
       },
     }),
-    schema: docsSchema({ extend: articleExtras }),
+    // Plain schema (no longer Starlight's docsSchema). Title optional — the
+    // route falls back to the id; passthrough tolerates leftover frontmatter
+    // like `tableOfContents` on the journey MDX.
+    schema: articleExtras
+      .extend({
+        title: z.string().optional(),
+        description: z.string().optional(),
+      })
+      .passthrough(),
   }),
 };

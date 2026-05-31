@@ -1,63 +1,20 @@
 // @ts-check
 import { defineConfig } from 'astro/config';
-import starlight from '@astrojs/starlight';
 import react from '@astrojs/react';
+import mdx from '@astrojs/mdx';
 
 // Static export deployed as Worker assets. No Cloudflare adapter needed —
-// the existing `worker/index.ts` handles `/api/chat`; everything else
-// falls through to the static `dist/` output served by Workers Assets.
+// the existing `worker/index.ts` handles `/api/chat`; everything else falls
+// through to the static `dist/` output served by Workers Assets.
+//
+// The corpus at /pages/* used to be a Starlight route group; it's now a
+// custom route (src/pages/pages/[...slug]/index.astro) rendered inside the
+// shared BaseLayout + AppShell, so every page uses one shell. MDX is
+// registered explicitly here (Starlight used to provide it) for the journey
+// pages.
 export default defineConfig({
   site: 'https://abolitionist.ljs.app',
   output: 'static',
   trailingSlash: 'always',
-  integrations: [
-    react(),
-    starlight({
-      title: 'Ask the Abolitionist',
-      description:
-        'Saving babies with data. Direct answers and rebuttals for the abolition of abortion.',
-      head: [
-        {
-          tag: 'meta',
-          attrs: { name: 'color-scheme', content: 'only light' },
-        },
-        {
-          tag: 'meta',
-          attrs: { name: 'theme-color', content: '#430607' },
-        },
-        {
-          tag: 'script',
-          attrs: {
-            defer: true,
-            'data-domain': 'abolitionist.ljs.app',
-            'data-api': 'https://plausible.ljs.app/api/event',
-            src: 'https://plausible.ljs.app/js/script.js',
-          },
-        },
-      ],
-      // Our homepage is a custom src/pages/index.astro (not a Starlight page).
-      // Starlight only owns routes it sees as part of its content collection.
-      disable404Route: true,
-      // Replace Starlight's default sidebar with one built from article
-      // frontmatter categories. See src/components/CustomSidebar.astro.
-      components: {
-        Sidebar: './src/components/CustomSidebar.astro',
-        // Shared top bar used on the homepage too — single source of
-        // truth for branding + nav links, with the Starlight chrome
-        // (site title, search field, socials) hidden via scoped CSS.
-        Header: './src/components/SiteHeader.astro',
-        // Light-only site — no need for a light/dark picker.
-        ThemeSelect: './src/components/EmptyComponent.astro',
-      },
-      customCss: ['./src/styles/custom.css'],
-      // Show-by-default the search UI (pagefind).
-      pagefind: true,
-      favicon: '/icon-full.png',
-      logo: {
-        src: './public/icon-full.png',
-        replacesTitle: false,
-        alt: 'Ask the Abolitionist',
-      },
-    }),
-  ],
+  integrations: [react(), mdx()],
 });

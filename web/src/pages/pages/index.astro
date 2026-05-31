@@ -1,9 +1,11 @@
 ---
-import StarlightPage from '@astrojs/starlight/components/StarlightPage.astro';
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import AppShell from '@/components/AppShell.astro';
+import ArticleSidebar from '@/components/ArticleSidebar.astro';
 import { getCollection, type CollectionEntry } from 'astro:content';
+import '@/styles/article.css';
 
 type Entry = CollectionEntry<'docs'>;
-
 const entries = await getCollection('docs');
 
 // Group by source_site, newest first within each.
@@ -14,7 +16,6 @@ for (const e of entries) {
   list.push(e);
   bySite.set(site, list);
 }
-
 const siteEntries: [string, Entry[]][] = [...bySite.entries()].sort((a, b) =>
   a[0].localeCompare(b[0]),
 );
@@ -25,39 +26,54 @@ for (const [, items] of siteEntries) {
     ),
   );
 }
-
 const total = entries.length;
+const href = (id: string) => `/${id.replace(/\/index$/, '')}/`;
 ---
 
-<StarlightPage
-  frontmatter={{
-    title: 'All Articles',
-    description: `${total} articles from abolitionistsrising.com and freethestates.org.`,
-  }}
+<BaseLayout
+  title="All Articles · Ask the Abolitionist"
+  description={`${total} articles from abolitionistsrising.com and freethestates.org.`}
 >
-  <p>
-    {total} articles from {[...bySite.keys()].sort().join(' and ')}.
-  </p>
-
-  {siteEntries.map(([site, items]) => (
-    <section>
-      <h2>{site}</h2>
-      <ul>
-        {items.map((e) => {
-          const published = (e.data as { published?: string }).published ?? '';
-          const date = published.slice(0, 10);
-          return (
-            <li>
-              <a href={`/${e.id}/`}>{e.data.title}</a>
-              {date && <span class="date"> · {date}</span>}
-            </li>
-          );
-        })}
-      </ul>
-    </section>
-  ))}
-</StarlightPage>
+  <AppShell barTitle="All Articles">
+    <Fragment slot="sidebar"><ArticleSidebar /></Fragment>
+    <main class="article-page">
+      <div class="article-inner">
+        <h1>All Articles</h1>
+        <p class="article-source">
+          {total} articles from {[...bySite.keys()].sort().join(' and ')}.
+        </p>
+        {siteEntries.map(([site, items]) => (
+          <section class="article-list">
+            <h2>{site}</h2>
+            <ul>
+              {items.map((e) => {
+                const date = ((e.data as { published?: string }).published ?? '').slice(0, 10);
+                return (
+                  <li>
+                    <a href={href(e.id)}>{e.data.title}</a>
+                    {date && <span class="date"> · {date}</span>}
+                  </li>
+                );
+              })}
+            </ul>
+          </section>
+        ))}
+      </div>
+    </main>
+  </AppShell>
+</BaseLayout>
 
 <style>
-  .date { color: var(--sl-color-gray-3); font-size: 0.875rem; }
+  .article-list { margin: 1.25rem 0; }
+  .article-list h2 {
+    font-family: var(--ar-font-display);
+    color: var(--ar-primary);
+    font-size: 1.1rem;
+    margin: 1.75rem 0 0.5rem;
+  }
+  .article-list ul { list-style: none; margin: 0; padding: 0; }
+  .article-list li { margin: 0.3rem 0; line-height: 1.4; }
+  .article-list a { color: var(--ar-tertiary); text-decoration: none; }
+  .article-list a:hover { text-decoration: underline; }
+  .article-list .date { color: var(--ar-secondary); font-size: 0.85rem; }
 </style>

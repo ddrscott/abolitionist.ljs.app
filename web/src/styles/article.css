@@ -1,0 +1,116 @@
+/* =====================================================================
+   Article prose — styling for /pages/* content rendered inside AppShell
+   (previously Starlight's .sl-markdown-content). Scoped to .article-page
+   so it can't leak into the chat's in-panel fragment, which has its own
+   .detail-article styles in source-panel.css.
+   ===================================================================== */
+@import './tokens.css';
+
+.article-page {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+}
+.article-page .article-inner {
+  max-width: 50rem;
+  margin: 0 auto;
+  padding: 2rem 1.5rem 5rem;
+}
+.article-page--wide .article-inner { max-width: 72rem; }
+
+.article-page h1 {
+  font-family: var(--ar-font-display);
+  font-weight: 700;
+  color: var(--ar-primary);
+  font-size: var(--ar-h2);
+  line-height: 1.15;
+  margin: 0 0 0.5rem;
+}
+.article-page .article-source {
+  font-size: 0.9rem;
+  color: var(--ar-secondary);
+  margin: 0 0 2rem;
+}
+.article-page .article-source a { color: var(--ar-tertiary); }
+
+.article-page .sl-markdown-content {
+  font-size: var(--ar-text-body);
+  line-height: var(--ar-leading-body);
+  color: var(--ar-ink);
+}
+.article-page .sl-markdown-content > :first-child { margin-top: 0; }
+.article-page .sl-markdown-content p { margin: 0 0 1.1rem; }
+.article-page .sl-markdown-content h2 {
+  font-family: var(--ar-font-display);
+  font-weight: 700;
+  color: var(--ar-primary);
+  font-size: var(--ar-h3);
+  line-height: 1.2;
+  margin: 2.2rem 0 0.8rem;
+}
+.article-page .sl-markdown-content h3 {
+  font-family: var(--ar-font-display);
+  font-weight: 700;
+  color: var(--ar-primary);
+  font-size: var(--ar-h4);
+  margin: 1.8rem 0 0.6rem;
+}
+.article-page .sl-markdown-content h4 {
+  font-family: var(--ar-font-caps);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  font-size: 0.9rem;
+  color: var(--ar-primary);
+  margin: 1.5rem 0 0.5rem;
+}
+.article-page .sl-markdown-content a {
+  color: var(--ar-tertiary);
+  text-underline-offset: 2px;
+}
+.article-page .sl-markdown-content a:hover { color: var(--ar-tertiary-hover); }
+.article-page .sl-markdown-content ul,
+.article-page .sl-markdown-content ol { margin: 0 0 1.1rem; padding-left: 1.4rem; }
+.article-page .sl-markdown-content li { margin: 0.25rem 0; }
+.article-page .sl-markdown-content blockquote {
+  margin: 1.25rem 0;
+  padding: 0.5rem 0 0.5rem 1rem;
+  border-left: 3px solid var(--ar-secondary);
+  color: #3a2a24;
+  font-style: italic;
+}
+.article-page .sl-markdown-content img {
+  max-width: 100%;
+  height: auto;
+  border-radius: 4px;
+  margin: 1.25rem 0;
+}
+.article-page .sl-markdown-content hr {
+  border: none;
+  border-top: 1px solid var(--ar-secondary);
+  margin: 2rem 0;
+}
+.article-page .sl-markdown-content pre {
+  background: var(--ar-secondary-cream);
+  padding: 0.9rem 1rem;
+  border-radius: var(--ar-radius-btn);
+  overflow-x: auto;
+  margin: 0 0 1.1rem;
+}
+.article-page .sl-markdown-content :not(pre) > code {
+  background: var(--ar-secondary-cream);
+  padding: 0.1em 0.35em;
+  border-radius: 3px;
+  font-size: 0.9em;
+}
+.article-page .sl-markdown-content table {
+  border-collapse: collapse;
+  width: 100%;
+  margin: 0 0 1.1rem;
+  font-size: 0.95em;
+}
+.article-page .sl-markdown-content th,
+.article-page .sl-markdown-content td {
+  border: 1px solid var(--ar-secondary);
+  padding: 0.4rem 0.6rem;
+  text-align: left;
+}

@@ -1,11 +1,10 @@
 ---
 /**
- * Starlight's Sidebar slot → renders THE shared AppSidebar (so /pages/* uses
- * the exact same sidebar as every other surface). The only page-specific
- * extra here is the curated Journey reading order, passed into AppSidebar's
- * slot. Nav links live in lib/nav.ts — not here.
+ * Page-specific sidebar extra for /pages/* routes: the curated Journey
+ * reading order. Rendered into AppShell's sidebar slot (the cross-page nav
+ * comes from AppSidebar itself). Moved here from the old Starlight
+ * CustomSidebar when /pages stopped being a Starlight route.
  */
-import AppSidebar from '@/components/AppSidebar.astro';
 import { getCollection, type CollectionEntry } from 'astro:content';
 
 const JOURNEY = 'Reader Journey';
@@ -34,33 +33,25 @@ const journeyEntries = entries
     return a.id.localeCompare(b.id);
   });
 
-const currentPath = Astro.url.pathname.replace(/\/$/, '');
-const isCurrent = (id: string) => currentPath === `/${id}`;
+const here = Astro.url.pathname.replace(/\/$/, '');
+const hrefFor = (id: string) => `/${id.replace(/\/index$/, '')}/`;
+const isCur = (id: string) => here === `/${id.replace(/\/index$/, '')}`;
 ---
 
-<AppSidebar>
-  {journeyEntries.length > 0 && (
-    <>
-      <div class="app-sidebar__label">Journey</div>
-      <ul class="doc-toc">
-        {journeyEntries.map((e) => (
-          <li>
-            <a href={`/${e.id}/`} aria-current={isCurrent(e.id) ? 'page' : undefined}>
-              {e.data.title}
-            </a>
-          </li>
-        ))}
-      </ul>
-    </>
-  )}
-</AppSidebar>
+{journeyEntries.length > 0 && (
+  <>
+    <div class="app-sidebar__label">Journey</div>
+    <ul class="doc-toc">
+      {journeyEntries.map((e) => (
+        <li>
+          <a href={hrefFor(e.id)} aria-current={isCur(e.id) ? 'page' : undefined}>{e.data.title}</a>
+        </li>
+      ))}
+    </ul>
+  </>
+)}
 
 <style is:global>
-  /* Let AppSidebar paint Starlight's sidebar pane edge-to-edge. */
-  .sidebar-pane { padding: 0 !important; background: var(--ar-secondary-cream); border-inline-end: none !important; }
-  .sidebar-pane .sidebar-content { padding: 0 !important; display: flex; }
-  .sidebar-pane .app-sidebar { min-height: 100%; }
-
   .doc-toc { list-style: none; margin: 0; padding: 0; }
   .doc-toc li { margin: 0; }
   .doc-toc a {

@@ -1,0 +1,51 @@
+---
+/**
+ * Full article route for the /pages/* corpus — rendered inside the shared
+ * BaseLayout + AppShell, the same shell as bingo/questions/norman. Replaces
+ * Starlight for these routes. URLs are preserved: `pages/<host>/<slug>` →
+ * `/pages/<host>/<slug>/`, and `pages/journey/index` → `/pages/journey/`.
+ */
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import AppShell from '@/components/AppShell.astro';
+import ArticleSidebar from '@/components/ArticleSidebar.astro';
+import { getCollection, render } from 'astro:content';
+import '@/styles/article.css';
+
+export async function getStaticPaths() {
+  const entries = await getCollection('docs');
+  return entries.map((entry) => ({
+    // Drop the collection's "pages/" prefix and fold "<folder>/index" to the
+    // folder root so /pages/journey/index → /pages/journey/.
+    params: { slug: entry.id.replace(/^pages\//, '').replace(/\/index$/, '') },
+    props: { entry },
+  }));
+}
+
+const { entry } = Astro.props;
+const { Content } = await render(entry);
+const title = entry.data.title ?? entry.id.split('/').pop();
+const sourceUrl = entry.data.source_url;
+const sourceSite = entry.data.source_site;
+// Our own content (journey) has no source_url → give it a wider column.
+const wide = !sourceUrl;
+---
+
+<BaseLayout title={`${title} · Ask the Abolitionist`} description={entry.data.excerpt}>
+  <AppShell barTitle={title}>
+    <Fragment slot="sidebar"><ArticleSidebar /></Fragment>
+    <main class={`article-page${wide ? ' article-page--wide' : ''}`}>
+      <div class="article-inner">
+        <h1>{title}</h1>
+        {sourceUrl && (
+          <p class="article-source">
+            Originally published at{' '}
+            <a href={sourceUrl} rel="noopener" target="_blank">{sourceSite ?? 'the source'}</a>
+          </p>
+        )}
+        <article class="sl-markdown-content">
+          <Content />
+        </article>
+      </div>
+    </main>
+  </AppShell>
+</BaseLayout>
